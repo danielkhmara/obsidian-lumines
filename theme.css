@@ -589,10 +589,23 @@ ul.dataview-ul {
 }
 
 .block-language-dataview,
-.cm-preview-code-block.cm-embed-block.markdown-rendered,
-.cm-preview-code-block.cm-embed-block.markdown-rendered:hover {
+.cm-preview-code-block.cm-embed-block.markdown-rendered:not(:has(.block-language-dataviewjs .callout)) {
    outline: 1px solid var(--background-primary-alt) !important;
    border-radius: var(--radius-m) !important;
+}
+
+.markdown-source-view.is-live-preview :is(.cm-preview-code-block, .el-pre):has(.block-language-dataviewjs .callout) {
+   padding-block: 0;
+}
+
+.markdown-source-view.is-live-preview .block-language-dataviewjs:has(.callout),
+.markdown-source-view.is-live-preview .block-language-dataviewjs :is(p, span, .el-div):has(.callout):not(.callout, .block-language-dataviewjs .callout *) {
+   margin-block: 0;
+   padding-block: 0;
+}
+
+.markdown-source-view.is-live-preview .block-language-dataviewjs .callout:not(.block-language-dataviewjs .callout .callout) {
+   margin-block: 0;
 }
 
 .dataview.small-text {

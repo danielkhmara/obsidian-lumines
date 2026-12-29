@@ -189,8 +189,8 @@ body {
   --background-modifier-border-focus: transparent;
   --background-modifier-active-hover: transparent;
   --background-modifier-form-field: var(--components-background) !important;
-  --dropdown-background: var(--components-background) !important;
-  --dropdown-background-hover: var(--components-background-hover) !important;
+  --dropdown-background: var(--components-background);
+  --dropdown-background-hover: var(--components-background-hover);
   --interactive-normal: var(--components-background) !important;
   --interactive-hover: var(--components-background-hover) !important;
   /* SUBSECTION: Border Radius */

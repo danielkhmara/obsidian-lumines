@@ -1,10 +1,10 @@
 /* SECTION: [key:: value] */
-.inline-field-key {
-   background-color: var(--background-primary-alt) !important;
+body .inline-field-key {
+   background-color: var(--background-primary-alt);
    border-radius: var(--radius-s) 0 0 var(--radius-s);
 }
 
-.inline-field-value {
-   background-color: var(--color-base-25) !important;
+body .inline-field-value {
+   background-color: var(--color-base-25);
    border-radius: 0 var(--radius-s) var(--radius-s) 0;
 }

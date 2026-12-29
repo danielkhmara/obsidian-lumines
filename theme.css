@@ -193,12 +193,17 @@ body {
   --background-modifier-border-hover: transparent;
   --background-modifier-border-focus: transparent;
   --background-modifier-active-hover: transparent;
-  --background-modifier-form-field: var(--components-background) !important;
   --dropdown-background: var(--components-background);
   --dropdown-background-hover: var(--components-background-hover);
-  --interactive-normal: var(--components-background) !important;
-  --interactive-hover: var(--components-background-hover) !important;
+}
 
+body, body:is(.theme-dark, .theme-light), body.is-mobile.theme-dark {
+  --background-modifier-form-field: var(--components-background);
+  --interactive-normal: var(--components-background);
+  --interactive-hover: var(--components-background-hover);
+}
+
+body {
   /* SUBSECTION: Border Radius */
   --radius-s: 4px;
   --radius-m: 8px;
@@ -490,19 +495,19 @@ button:not(.clickable-icon):hover {
 }
 
 /* SECTION: (key:: value) */
-.inline-field-standalone-value {
-  background-color: var(--background-primary-alt) !important;
+body .inline-field-standalone-value {
+  background-color: var(--background-primary-alt);
   border-radius: var(--radius-s);
 }
 
 /* SECTION: [key:: value] */
-.inline-field-key {
-  background-color: var(--background-primary-alt) !important;
+body .inline-field-key {
+  background-color: var(--background-primary-alt);
   border-radius: var(--radius-s) 0 0 var(--radius-s);
 }
 
-.inline-field-value {
-  background-color: var(--color-base-25) !important;
+body .inline-field-value {
+  background-color: var(--color-base-25);
   border-radius: 0 var(--radius-s) var(--radius-s) 0;
 }
 
@@ -518,12 +523,12 @@ button:not(.clickable-icon):hover {
   width: 2.4em;
 }
 
-.nav.svelte-1vwr9dd {
-  padding-right: 0 !important;
+#calendar-container .nav.svelte-1vwr9dd {
+  padding-right: 0;
 }
 
-.title.svelte-1vwr9dd {
-  font-size: var(--h3-size) !important;
+#calendar-container .title.svelte-1vwr9dd {
+  font-size: var(--h3-size);
 }
 
 .is-mobile .title.svelte-1vwr9dd {
@@ -552,8 +557,9 @@ ul.dataview-ul {
   margin-bottom: revert;
 }
 
-.dataview-result-list-li {
-  margin-left: 0 !important;
+.dataview-result-list-li,
+.markdown-rendered .dataview-result-list-li {
+  margin-left: 0;
 }
 
 .dataview .external-link {
@@ -576,9 +582,9 @@ ul.dataview-ul {
 }
 
 .block-language-dataview,
-.cm-preview-code-block.cm-embed-block.markdown-rendered:not(:has(.block-language-dataviewjs .callout)) {
-  outline: 1px solid var(--background-primary-alt) !important;
-  border-radius: var(--radius-m) !important;
+body .cm-preview-code-block.cm-embed-block.markdown-rendered:not(:has(.block-language-dataviewjs .callout)) {
+  outline: 1px solid var(--background-primary-alt);
+  border-radius: var(--radius-m);
 }
 
 .markdown-source-view.is-live-preview :is(.cm-preview-code-block, .el-pre):has(.block-language-dataviewjs .callout) {
@@ -645,7 +651,7 @@ ul.dataview-ul {
 
 .dataview.table-view-table > tbody > tr:nth-child(2n),
 .dataview.table-view-table > tbody > tr:hover:nth-child(2n) {
-  background-color: var(--background-primary) !important;
+  background-color: var(--background-primary);
 }
 
 .dataview.result-group {
@@ -712,10 +718,11 @@ ul.dataview-ul {
   margin-bottom: calc(var(--metadata-margin-bottom) / 2);
 }
 
-.metadata-content {
+.metadata-content,
+.is-mobile .metadata-content {
   padding: 8px;
   border-radius: var(--radius-m);
-  background-color: var(--background-secondary) !important;
+  background-color: var(--background-secondary);
   --background-modifier-form-field: transparent;
   --background-modifier-form-field-hover: transparent;
 }
@@ -6071,9 +6078,10 @@ input[type=checkbox]:checked::after {
 /* SECTION: Mobile */
 @media (max-width: 768px) and (hover: none) {
   /* SUBSECTION: Sidebar Title */
-  .workspace-drawer-header-name-text {
+  .workspace-drawer-header-name-text,
+  .workspace-drawer.mod-secondary .workspace-drawer-header-name-text {
     white-space: nowrap;
-    font-size: 1.1rem !important;
+    font-size: 1.1rem;
   }
 
   .workspace-drawer-header-info {
@@ -6189,12 +6197,13 @@ input[type=checkbox]:checked::after {
 }
 
 /* SUBSECTION: Editor Header Padding */
-.cm-s-obsidian .cm-line.HyperMD-header {
-  padding-top: var(--header-padding-top) !important;
+.cm-s-obsidian .cm-line.HyperMD-header,
+.cm-s-obsidian .cm-line.HyperMD-header + .cm-line.HyperMD-empty-line + .cm-line.HyperMD-header {
+  padding-top: var(--header-padding-top);
 }
 
 .cm-s-obsidian .cm-line.HyperMD-header:nth-child(2) {
-  padding-top: 0 !important;
+  padding-top: 0;
 }
 
 /* SUBSECTION: Hide Interface Buttons */

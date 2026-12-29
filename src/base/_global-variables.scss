@@ -97,12 +97,17 @@ body {
    --background-modifier-border-hover: transparent;
    --background-modifier-border-focus: transparent;
    --background-modifier-active-hover: transparent;
-   --background-modifier-form-field: var(--components-background) !important;
 
    --dropdown-background: var(--components-background);
    --dropdown-background-hover: var(--components-background-hover);
-   --interactive-normal: var(--components-background) !important;
-   --interactive-hover: var(--components-background-hover) !important;
+
+   &,
+   &:is(.theme-dark, .theme-light),
+   &.is-mobile.theme-dark {
+      --background-modifier-form-field: var(--components-background);
+      --interactive-normal: var(--components-background);
+      --interactive-hover: var(--components-background-hover);
+   }
 
    /* SUBSECTION: Border Radius */
    --radius-s: 4px;

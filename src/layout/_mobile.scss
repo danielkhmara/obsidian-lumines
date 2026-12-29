@@ -1,9 +1,10 @@
 /* SECTION: Mobile */
 @media (max-width: 768px) and (hover: none) {
    /* SUBSECTION: Sidebar Title */
-   .workspace-drawer-header-name-text {
+   .workspace-drawer-header-name-text,
+   .workspace-drawer.mod-secondary .workspace-drawer-header-name-text {
       white-space: nowrap;
-      font-size: 1.1rem !important;
+      font-size: 1.1rem;
    }
 
    .workspace-drawer-header-info {

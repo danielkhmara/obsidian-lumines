@@ -16,8 +16,9 @@ ul.dataview-ul {
    margin-bottom: revert;
 }
 
-.dataview-result-list-li {
-   margin-left: 0 !important;
+.dataview-result-list-li,
+.markdown-rendered .dataview-result-list-li {
+   margin-left: 0;
 }
 
 .dataview .external-link {
@@ -40,9 +41,9 @@ ul.dataview-ul {
 }
 
 .block-language-dataview,
-.cm-preview-code-block.cm-embed-block.markdown-rendered:not(:has(.block-language-dataviewjs .callout)) {
-   outline: 1px solid var(--background-primary-alt) !important;
-   border-radius: var(--radius-m) !important;
+body .cm-preview-code-block.cm-embed-block.markdown-rendered:not(:has(.block-language-dataviewjs .callout)) {
+   outline: 1px solid var(--background-primary-alt);
+   border-radius: var(--radius-m);
 }
 
 .markdown-source-view.is-live-preview :is(.cm-preview-code-block, .el-pre):has(.block-language-dataviewjs .callout) {
@@ -109,7 +110,7 @@ ul.dataview-ul {
 
 .dataview.table-view-table > tbody > tr:nth-child(2n),
 .dataview.table-view-table > tbody > tr:hover:nth-child(2n) {
-   background-color: var(--background-primary) !important;
+   background-color: var(--background-primary);
 }
 
 .dataview.result-group {

@@ -78,12 +78,13 @@
 }
 
 /* SUBSECTION: Editor Header Padding */
-.cm-s-obsidian .cm-line.HyperMD-header {
-   padding-top: var(--header-padding-top) !important;
+.cm-s-obsidian .cm-line.HyperMD-header,
+.cm-s-obsidian .cm-line.HyperMD-header + .cm-line.HyperMD-empty-line + .cm-line.HyperMD-header {
+   padding-top: var(--header-padding-top);
 }
 
 .cm-s-obsidian .cm-line.HyperMD-header:nth-child(2) {
-   padding-top: 0 !important;
+   padding-top: 0;
 }
 
 /* SUBSECTION: Hide Interface Buttons */

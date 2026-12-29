@@ -3,12 +3,12 @@
    width: 2.4em;
 }
 
-.nav.svelte-1vwr9dd {
-   padding-right: 0 !important;
+#calendar-container .nav.svelte-1vwr9dd {
+   padding-right: 0;
 }
 
-.title.svelte-1vwr9dd {
-   font-size: var(--h3-size) !important;
+#calendar-container .title.svelte-1vwr9dd {
+   font-size: var(--h3-size);
 }
 
 .is-mobile .title.svelte-1vwr9dd {

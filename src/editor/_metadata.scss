@@ -7,10 +7,11 @@
    margin-bottom: calc(var(--metadata-margin-bottom) / 2);
 }
 
-.metadata-content {
+.metadata-content,
+.is-mobile .metadata-content {
    padding: 8px;
    border-radius: var(--radius-m);
-   background-color: var(--background-secondary) !important;
+   background-color: var(--background-secondary);
    --background-modifier-form-field: transparent;
    --background-modifier-form-field-hover: transparent;
 }

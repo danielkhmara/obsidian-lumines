@@ -19,278 +19,36 @@
 }
 
 /* SUBSECTION: Header Color Classes */
-.h1-red :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-red :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-red :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-red :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-red :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-red :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-red));
-}
+$colors: "red", "orange", "yellow", "lime", "green", "cyan", "sky", "blue", "indigo", "violet", "pink", "gray", "white";
 
-.h1-orange :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-orange :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-orange :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-orange :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-orange :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-orange :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-orange));
-}
-
-.h1-yellow :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-yellow :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-yellow :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-yellow :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-yellow :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-yellow :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-yellow));
-}
-
-.h1-lime :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-lime :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-lime :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-lime :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-lime :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-lime :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-lime));
-}
-
-.h1-green :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-green :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-green :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-green :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-green :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-green :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-green));
-}
-
-.h1-cyan :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-cyan :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-cyan :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-cyan :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-cyan :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-cyan :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-cyan));
-}
-
-.h1-sky :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-sky :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-sky :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-sky :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-sky :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-sky :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-sky));
-}
-
-.h1-blue :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-blue :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-blue :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-blue :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-blue :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-blue :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-blue));
-}
-
-.h1-indigo :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-indigo :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-indigo :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-indigo :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-indigo :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-indigo :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-indigo));
-}
-
-.h1-violet :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-violet :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-violet :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-violet :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-violet :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-violet :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-violet));
-}
-
-.h1-pink :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-pink :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-pink :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-pink :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-pink :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-pink :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-pink));
-}
-
-.h1-gray :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-gray :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-gray :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-gray :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-gray :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-gray :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-gray));
-}
-
-.h1-white :is(h1, .HyperMD-header.HyperMD-header-1),
-.h2-white :is(h2, .HyperMD-header.HyperMD-header-2),
-.h3-white :is(h3, .HyperMD-header.HyperMD-header-3),
-.h4-white :is(h4, .HyperMD-header.HyperMD-header-4),
-.h5-white :is(h5, .HyperMD-header.HyperMD-header-5),
-.h6-white :is(h6, .HyperMD-header.HyperMD-header-6) {
-   color: hsl(var(--primary-white));
+@each $color in $colors {
+   .h1-#{$color} :is(h1, .HyperMD-header.HyperMD-header-1),
+   .h2-#{$color} :is(h2, .HyperMD-header.HyperMD-header-2),
+   .h3-#{$color} :is(h3, .HyperMD-header.HyperMD-header-3),
+   .h4-#{$color} :is(h4, .HyperMD-header.HyperMD-header-4),
+   .h5-#{$color} :is(h5, .HyperMD-header.HyperMD-header-5),
+   .h6-#{$color} :is(h6, .HyperMD-header.HyperMD-header-6) {
+      color: hsl(var(--primary-#{$color}));
+   }
 }
 
 /* SUBSECTION: Bold Text Color Classes */
-.bold-red, .b-red {
-   --bold-color: hsl(var(--primary-red));
-}
-
-.bold-orange, .b-orange {
-   --bold-color: hsl(var(--primary-orange));
-}
-
-.bold-yellow, .b-yellow {
-   --bold-color: hsl(var(--primary-yellow));
-}
-
-.bold-lime, .b-lime {
-   --bold-color: hsl(var(--primary-lime));
-}
-
-.bold-green, .b-green {
-   --bold-color: hsl(var(--primary-green));
-}
-
-.bold-cyan, .b-cyan {
-   --bold-color: hsl(var(--primary-cyan));
-}
-
-.bold-sky, .b-sky {
-   --bold-color: hsl(var(--primary-sky));
-}
-
-.bold-blue, .b-blue {
-   --bold-color: hsl(var(--primary-blue));
-}
-
-.bold-indigo, .b-indigo {
-   --bold-color: hsl(var(--primary-indigo));
-}
-
-.bold-violet, .b-violet {
-   --bold-color: hsl(var(--primary-violet));
-}
-
-.bold-pink, .b-pink {
-   --bold-color: hsl(var(--primary-pink));
-}
-
-.bold-gray, .b-gray {
-   --bold-color: hsl(var(--primary-gray));
-}
-
-.bold-white, .b-white {
-   --bold-color: hsl(var(--primary-white));
+@each $color in $colors {
+   .bold-#{$color}, .b-#{$color} {
+      --bold-color: hsl(var(--primary-#{$color}));
+   }
 }
 
 /* SUBSECTION: Italic Text Color Classes */
-.italic-red, .i-red {
-   --italic-color: hsl(var(--primary-red));
-}
-
-.italic-orange, .i-orange {
-   --italic-color: hsl(var(--primary-orange));
-}
-
-.italic-yellow, .i-yellow {
-   --italic-color: hsl(var(--primary-yellow));
-}
-
-.italic-lime, .i-lime {
-   --italic-color: hsl(var(--primary-lime));
-}
-
-.italic-green, .i-green {
-   --italic-color: hsl(var(--primary-green));
-}
-
-.italic-cyan, .i-cyan {
-   --italic-color: hsl(var(--primary-cyan));
-}
-
-.italic-sky, .i-sky {
-   --italic-color: hsl(var(--primary-sky));
-}
-
-.italic-blue, .i-blue {
-   --italic-color: hsl(var(--primary-blue));
-}
-
-.italic-indigo, .i-indigo {
-   --italic-color: hsl(var(--primary-indigo));
-}
-
-.italic-violet, .i-violet {
-   --italic-color: hsl(var(--primary-violet));
-}
-
-.italic-pink, .i-pink {
-   --italic-color: hsl(var(--primary-pink));
-}
-
-.italic-gray, .i-gray {
-   --italic-color: hsl(var(--primary-gray));
-}
-
-.italic-white, .i-white {
-   --italic-color: hsl(var(--primary-white));
+@each $color in $colors {
+   .italic-#{$color}, .i-#{$color} {
+      --italic-color: hsl(var(--primary-#{$color}));
+   }
 }
 
 /* SUBSECTION: Blockquote Color Classes */
-.quote-red, .q-red {
-   --blockquote-border-color: hsl(var(--primary-red));
-}
-
-.quote-orange, .q-orange {
-   --blockquote-border-color: hsl(var(--primary-orange));
-}
-
-.quote-yellow, .q-yellow {
-   --blockquote-border-color: hsl(var(--primary-yellow));
-}
-
-.quote-lime, .q-lime {
-   --blockquote-border-color: hsl(var(--primary-lime));
-}
-
-.quote-green, .q-green {
-   --blockquote-border-color: hsl(var(--primary-green));
-}
-
-.quote-cyan, .q-cyan {
-   --blockquote-border-color: hsl(var(--primary-cyan));
-}
-
-.quote-sky, .q-sky {
-   --blockquote-border-color: hsl(var(--primary-sky));
-}
-
-.quote-blue, .q-blue {
-   --blockquote-border-color: hsl(var(--primary-blue));
-}
-
-.quote-indigo, .q-indigo {
-   --blockquote-border-color: hsl(var(--primary-indigo));
-}
-
-.quote-violet, .q-violet {
-   --blockquote-border-color: hsl(var(--primary-violet));
-}
-
-.quote-pink, .q-pink {
-   --blockquote-border-color: hsl(var(--primary-pink));
-}
-
-.quote-gray, .q-gray {
-   --blockquote-border-color: hsl(var(--primary-gray));
-}
-
-.quote-white, .q-white {
-   --blockquote-border-color: hsl(var(--primary-white));
+@each $color in $colors {
+   .quote-#{$color}, .q-#{$color} {
+      --blockquote-border-color: hsl(var(--primary-#{$color}));
+   }
 }

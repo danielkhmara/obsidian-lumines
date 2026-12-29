@@ -74,27 +74,31 @@
       background-color: var(--background-primary);
    }
 
+   @each $side in left, right {
+      body:not(.is-mobile) .workspace.is-#{$side}-sidedock-open .mod-sidedock.mod-#{$side}-split {
+         > .workspace-tabs > .workspace-tab-container,
+         > .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+         > .workspace-sidedock-vault-profile {
+            border-#{$side}: var(--tab-outline-width) solid var(--tab-outline-color);
+         }
 
-   body:not(.is-mobile) .workspace.is-right-sidedock-open .workspace-split.mod-horizontal.mod-sidedock.mod-right-split .workspace-tabs.mod-top .workspace-tab-container {
-      border-top-right-radius: var(--radius-m);
-   }
+         > .workspace-tabs.mod-top > .workspace-tab-container {
+            border-top-#{$side}-radius: var(--radius-m);
+         }
 
-   body:not(.is-mobile) .workspace.is-left-sidedock-open .workspace-split.mod-horizontal.mod-sidedock.mod-left-split .workspace-tabs.mod-top .workspace-tab-container {
-      border-top-left-radius: var(--radius-m);
-   }
-
-   body:not(.is-mobile) .workspace.is-right-sidedock-open .workspace-split.mod-horizontal.mod-sidedock.mod-right-split .workspace-tabs:last-child .workspace-tab-container {
-      border-bottom-right-radius: var(--radius-m);
+         // The vault profile takes the lower corner when present.
+         &:not(:has(> .workspace-sidedock-vault-profile)) > .workspace-tabs:not(:has(~ .workspace-tabs)) > .workspace-tab-container,
+         > .workspace-sidedock-vault-profile {
+            border-bottom-#{$side}-radius: var(--radius-m);
+         }
+      }
    }
 
    body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile,
    body:not(.is-mobile) .workspace-sidedock-vault-profile {
       border-top: 0;
-      border-left: var(--tab-outline-width) solid var(--tab-outline-color);
       border-bottom: var(--tab-outline-width) solid var(--tab-outline-color);
-      border-bottom-left-radius: var(--radius-m);
    }
-
 
    body:not(.is-mobile) .status-bar {
       padding-right: 4px;
@@ -111,16 +115,6 @@
    body:not(.is-mobile) .workspace-split.mod-vertical,
    body:not(.is-mobile) .workspace-split.mod-horizontal {
       background-color: var(--background-secondary);
-   }
-
-   body:not(.is-mobile) .workspace.is-left-sidedock-open .mod-sidedock.mod-left-split .workspace-tab-container,
-   body:not(.is-mobile) .workspace.is-left-sidedock-open .mod-sidedock.mod-left-split .workspace-tabs:not(.mod-top) .workspace-tab-header-container {
-      border-left: var(--tab-outline-width) solid var(--tab-outline-color);
-   }
-
-   body:not(.is-mobile) .workspace.is-right-sidedock-open .mod-sidedock.mod-right-split .workspace-tab-container,
-   body:not(.is-mobile) .workspace.is-right-sidedock-open .mod-sidedock.mod-right-split .workspace-tabs:not(.mod-top) .workspace-tab-header-container {
-      border-right: var(--tab-outline-width) solid var(--tab-outline-color);
    }
 
    // Only the outer columns inherit the edge of the editor.

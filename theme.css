@@ -6048,14 +6048,9 @@ input[type=checkbox]:checked::after {
 
   body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .mod-top-left-space > .workspace-tab-container {
     border-top-left-radius: var(--radius-m);
-    border-bottom-left-radius: var(--radius-m);
   }
 
-  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-split.mod-horizontal > .mod-top-left-space:has(~ :is(.workspace-tabs, .workspace-split)) > .workspace-tab-container {
-    border-bottom-left-radius: 0;
-  }
-
-  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-tabs:not(.mod-top) > .workspace-tab-container {
+  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
     border-bottom-left-radius: var(--lumines-left-corner, var(--radius-m));
   }
 
@@ -6072,14 +6067,9 @@ input[type=checkbox]:checked::after {
 
   body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .mod-top-right-space > .workspace-tab-container {
     border-top-right-radius: var(--radius-m);
-    border-bottom-right-radius: var(--radius-m);
   }
 
-  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-split.mod-horizontal > .mod-top-right-space:has(~ :is(.workspace-tabs, .workspace-split)) > .workspace-tab-container {
-    border-bottom-right-radius: 0;
-  }
-
-  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-tabs:not(.mod-top) > .workspace-tab-container {
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
     border-bottom-right-radius: var(--lumines-right-corner, var(--radius-m));
   }
 

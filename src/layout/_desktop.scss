@@ -138,14 +138,9 @@
 
       .mod-top-left-space > .workspace-tab-container {
          border-top-left-radius: var(--radius-m);
-         border-bottom-left-radius: var(--radius-m);
       }
 
-      .workspace-split.mod-horizontal > .mod-top-left-space:has(~ :is(.workspace-tabs, .workspace-split)) > .workspace-tab-container {
-         border-bottom-left-radius: 0;
-      }
-
-      .workspace-tabs:not(.mod-top) > .workspace-tab-container {
+      .workspace-tabs > .workspace-tab-container {
          border-bottom-left-radius: var(--lumines-left-corner, var(--radius-m));
       }
    }
@@ -164,14 +159,9 @@
 
       .mod-top-right-space > .workspace-tab-container {
          border-top-right-radius: var(--radius-m);
-         border-bottom-right-radius: var(--radius-m);
       }
 
-      .workspace-split.mod-horizontal > .mod-top-right-space:has(~ :is(.workspace-tabs, .workspace-split)) > .workspace-tab-container {
-         border-bottom-right-radius: 0;
-      }
-
-      .workspace-tabs:not(.mod-top) > .workspace-tab-container {
+      .workspace-tabs > .workspace-tab-container {
          border-bottom-right-radius: var(--lumines-right-corner, var(--radius-m));
       }
    }

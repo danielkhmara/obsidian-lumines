@@ -509,7 +509,7 @@ button:not(.clickable-icon):hover {
 /* SECTION: Hidden Elements */
 .workspace-drawer-header-name-chevron,
 .metadata-add-button .text-button-icon,
-.metadata-property-value .clickable-icon[aria-label="Open daily note"] {
+.metadata-property-value[data-property-type=date] > .clickable-icon:has(> svg.lucide-link) {
   display: none;
 }
 

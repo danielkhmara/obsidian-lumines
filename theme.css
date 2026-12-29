@@ -5929,7 +5929,7 @@ input[type=checkbox]:checked::after {
     --ribbon-background: var(--background-primary);
     --status-bar-background: var(--background-secondary);
     --tab-container-background: var(--ribbon-background);
-    --divider-vertical-height: calc(100% - var(--header-height)) !important;
+    --divider-vertical-height: calc(100% - var(--header-height));
     --status-bar-radius: 0;
     --status-bar-border-width: 0;
     --status-bar-position: static;
@@ -5970,8 +5970,9 @@ input[type=checkbox]:checked::after {
   body:not(.is-mobile) .workspace.is-right-sidedock-open .workspace-split.mod-horizontal.mod-sidedock.mod-right-split .workspace-tabs:last-child .workspace-tab-container {
     border-bottom-right-radius: var(--radius-m);
   }
+  body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile,
   body:not(.is-mobile) .workspace-sidedock-vault-profile {
-    border-top: 0 !important;
+    border-top: 0;
     border-left: var(--tab-outline-width) solid var(--tab-outline-color);
     border-bottom: var(--tab-outline-width) solid var(--tab-outline-color);
     border-bottom-left-radius: var(--radius-m);

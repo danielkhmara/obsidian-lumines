@@ -574,6 +574,7 @@ ul.dataview-ul {
 }
 
 .dataview.table-view-table {
+  table-layout: fixed;
   box-sizing: border-box;
   min-width: max-content;
   margin-block: 0;
@@ -615,10 +616,6 @@ body .cm-preview-code-block.cm-embed-block.markdown-rendered:not(:has(.block-lan
 
 .dataview.table-view-table:has(> thead > tr > th:nth-child(4)) {
   table-layout: auto;
-}
-
-.dataview.table-view-table:not(:has(> thead > tr > th:nth-child(4))) {
-  table-layout: fixed;
 }
 
 .dataview.table-view-table th,
@@ -5987,7 +5984,7 @@ input[type=checkbox]:checked::after {
     border-top-left-radius: var(--radius-m);
   }
 
-  body:not(.is-mobile) .workspace.is-left-sidedock-open .mod-sidedock.mod-left-split:not(:has(> .workspace-sidedock-vault-profile)) > .workspace-tabs:not(:has(~ .workspace-tabs)) > .workspace-tab-container,
+  body:not(.is-mobile) .workspace.is-left-sidedock-open .mod-sidedock.mod-left-split.mod-secondary-split > :nth-last-child(1 of .workspace-tabs) > .workspace-tab-container,
   body:not(.is-mobile) .workspace.is-left-sidedock-open .mod-sidedock.mod-left-split > .workspace-sidedock-vault-profile {
     border-bottom-left-radius: var(--radius-m);
   }
@@ -6002,7 +5999,7 @@ input[type=checkbox]:checked::after {
     border-top-right-radius: var(--radius-m);
   }
 
-  body:not(.is-mobile) .workspace.is-right-sidedock-open .mod-sidedock.mod-right-split:not(:has(> .workspace-sidedock-vault-profile)) > .workspace-tabs:not(:has(~ .workspace-tabs)) > .workspace-tab-container,
+  body:not(.is-mobile) .workspace.is-right-sidedock-open .mod-sidedock.mod-right-split.mod-secondary-split > :nth-last-child(1 of .workspace-tabs) > .workspace-tab-container,
   body:not(.is-mobile) .workspace.is-right-sidedock-open .mod-sidedock.mod-right-split > .workspace-sidedock-vault-profile {
     border-bottom-right-radius: var(--radius-m);
   }
@@ -6049,8 +6046,8 @@ input[type=checkbox]:checked::after {
     border-bottom-left-radius: var(--lumines-left-corner, var(--radius-m));
   }
 
-  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root.mod-vertical > :is(.workspace-tabs, .workspace-split):has(~ :is(.workspace-tabs, .workspace-split)),
-  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-split.mod-vertical > :is(.workspace-tabs, .workspace-split):has(~ :is(.workspace-tabs, .workspace-split)) {
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root.mod-vertical > :nth-last-child(n+2 of .workspace-tabs, .workspace-split),
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-split.mod-vertical > :nth-last-child(n+2 of .workspace-tabs, .workspace-split) {
     --lumines-right-edge: 0px;
     --lumines-right-corner: 0px;
   }
@@ -6068,8 +6065,8 @@ input[type=checkbox]:checked::after {
     border-bottom-right-radius: var(--lumines-right-corner, var(--radius-m));
   }
 
-  body:not(.is-mobile) .workspace-split.mod-root.mod-horizontal > :is(.workspace-tabs, .workspace-split):has(~ :is(.workspace-tabs, .workspace-split)),
-  body:not(.is-mobile) .workspace-split.mod-root .workspace-split.mod-horizontal > :is(.workspace-tabs, .workspace-split):has(~ :is(.workspace-tabs, .workspace-split)) {
+  body:not(.is-mobile) .workspace-split.mod-root.mod-horizontal > :nth-last-child(n+2 of .workspace-tabs, .workspace-split),
+  body:not(.is-mobile) .workspace-split.mod-root .workspace-split.mod-horizontal > :nth-last-child(n+2 of .workspace-tabs, .workspace-split) {
     --lumines-left-corner: 0px;
     --lumines-right-corner: 0px;
   }
@@ -6223,13 +6220,11 @@ input[type=checkbox]:checked::after {
   display: none;
 }
 
-.hide-button-collapse-all .clickable-icon.nav-action-button:has(.svg-icon.lucide-chevrons-up-down),
-.hide-button-collapse-all .clickable-icon.nav-action-button:has(.svg-icon.lucide-chevrons-down-up) {
+.hide-button-collapse-all .clickable-icon.nav-action-button:has(.svg-icon:is(.lucide-chevrons-up-down, .lucide-chevrons-down-up)) {
   display: none;
 }
 
-.hide-button-reading-mode .view-header .clickable-icon.view-action:has(.svg-icon.lucide-book-open),
-.hide-button-reading-mode .view-header .clickable-icon.view-action:has(.svg-icon.lucide-edit-3) {
+.hide-button-reading-mode .view-header .clickable-icon.view-action:has(.svg-icon:is(.lucide-book-open, .lucide-edit-3)) {
   display: none;
 }
 

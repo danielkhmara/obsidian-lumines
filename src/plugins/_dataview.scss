@@ -33,6 +33,7 @@ ul.dataview-ul {
 }
 
 .dataview.table-view-table {
+   table-layout: fixed;
    box-sizing: border-box;
    min-width: max-content;
    margin-block: 0;
@@ -74,10 +75,6 @@ body .cm-preview-code-block.cm-embed-block.markdown-rendered:not(:has(.block-lan
 
 .dataview.table-view-table:has(> thead > tr > th:nth-child(4)) {
    table-layout: auto;
-}
-
-.dataview.table-view-table:not(:has(> thead > tr > th:nth-child(4))) {
-   table-layout: fixed;
 }
 
 .dataview.table-view-table th,

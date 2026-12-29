@@ -3488,7 +3488,7 @@ ul.dataview-ul {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-currency-pound%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M17%2018.5a6%206%200%200%201%20-5%200a6%206%200%200%200%20-5%20.5a3%203%200%200%200%202%20-2.5v-7.5a4%204%200%200%201%207.45%20-2m-2.55%206h-7%22%20/%3E%3C/svg%3E);
 }
 
-.metadata-property[data-property-key=cliff-jumping] .metadata-property-icon .svg-icon {
+.metadata-property[data-property-key=cliff_jumping] .metadata-property-icon .svg-icon {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-cliff-jumping%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M10.5%2018l2.5%202l2%20-2%22%20/%3E%3Cpath%20d=%22M18%2021l3%20-3l-4%20-2l-2%20-5%22%20/%3E%3Cpath%20d=%22M9%208l3%203l3%201l4%20-2l3%20-2%22%20/%3E%3Cpath%20d=%22M3%2021v-1l2%20-3l.5%20-2.5l1.5%20-2.5l-1%20-5l1%20-3l-1%20-1l-2%20.5l-2%20-.5%22%20/%3E%3Cpath%20d=%22M13.007%208a2%202%200%201%200%204%200a2%202%200%201%200%20-4%200%22%20/%3E%3C/svg%3E);
 }
 

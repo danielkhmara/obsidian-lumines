@@ -256,7 +256,6 @@ body {
    --bases-table-header-background-hover: transparent;
    --bases-table-border-color: var(--bases-embed-border-color);
    --bases-table-row-background-hover: var(--background-secondary);
-   --bases-table-text-size: var(--font-smaller);
    --bases-table-cell-radius-active: 2px;
    --bases-table-cell-shadow-active: 0 0 0 2px var(--interactive-accent);
    --bases-table-cell-background-active: var(--background-secondary);
@@ -268,5 +267,4 @@ body {
    --bases-cards-border-width: 1px;
    --bases-cards-shadow: 0 0 0 1px var(--bases-embed-border-color);
    --bases-cards-shadow-hover: 0 0 0 1px var(--color-accent);
-   --bases-cards-text-size: var(--font-smaller);
 }

@@ -34,6 +34,7 @@
 
    /* SUBSECTION: Floating Layout */
    body:not(.is-mobile) {
+      --lumines-layout-spacing: 24px;
       --ribbon-background: var(--background-primary);
       --status-bar-background: var(--background-secondary);
       --tab-container-background: var(--ribbon-background);
@@ -46,7 +47,7 @@
    }
 
    body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button {
-      margin-left: calc(var(--callout-padding) / 2);
+      margin-left: calc(var(--lumines-layout-spacing) / 2);
    }
 
    body:not(.is-mobile) .workspace-ribbon::before,
@@ -56,7 +57,7 @@
 
    body:not(.is-mobile) .workspace-ribbon {
       height: fit-content;
-      margin-inline: calc(var(--callout-padding) / 2);
+      margin-inline: calc(var(--lumines-layout-spacing) / 2);
       padding: 8px 4px;
       border-radius: var(--radius-m);
       border: var(--tab-outline-width) solid var(--tab-outline-color);
@@ -104,11 +105,11 @@
       padding-right: 4px;
       justify-content: center;
       text-transform: capitalize;
-      height: var(--callout-padding);
+      height: var(--lumines-layout-spacing);
    }
 
    body:not(.is-mobile) .horizontal-main-container {
-      padding-right: var(--callout-padding);
+      padding-right: var(--lumines-layout-spacing);
    }
 
    body:not(.is-mobile) .horizontal-main-container,

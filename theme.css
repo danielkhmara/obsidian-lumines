@@ -645,7 +645,7 @@ ul.dataview-ul {
   content: "";
   inset: -20%;
   background: radial-gradient(circle at 50% 100%, hsla(var(--primary-red), 0.15) 0%, transparent 60%);
-  animation: cosmic-pulse 8s cubic-bezier(0.4, 0, 0.2, 1) infinite, gentle-drift 16s linear infinite;
+  animation: cosmic-pulse 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   opacity: 0.7;
   filter: blur(8px);
 }
@@ -663,7 +663,7 @@ ul.dataview-ul {
   content: "";
   inset: -20%;
   background: radial-gradient(circle at 50% 100%, hsla(var(--primary-red), 0.15) 0%, transparent 60%);
-  animation: cosmic-pulse 8s cubic-bezier(0.4, 0, 0.2, 1) infinite, gentle-drift 16s linear infinite;
+  animation: cosmic-pulse 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   opacity: 0.7;
   filter: blur(8px);
 }

@@ -412,7 +412,7 @@ ul {
   font-weight: var(--font-weight-table-titles);
 }
 
-.metadata-input-longtext:empty:before {
+.bases-view .metadata-input-longtext:empty::before {
   color: var(--text-faint);
 }
 

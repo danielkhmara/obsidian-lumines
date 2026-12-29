@@ -1,10 +1,10 @@
 /* SECTION: [key:: value] */
-body .inline-field-key {
+body .dataview.inline-field-key {
    background-color: var(--background-primary-alt);
    border-radius: var(--radius-s) 0 0 var(--radius-s);
 }
 
-body .inline-field-value {
+body .dataview.inline-field-value {
    background-color: var(--color-base-25);
    border-radius: 0 var(--radius-s) var(--radius-s) 0;
 }

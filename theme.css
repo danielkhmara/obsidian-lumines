@@ -6035,41 +6035,49 @@ input[type=checkbox]:checked::after {
     border-right: var(--tab-outline-width) solid var(--tab-outline-color);
   }
 
-  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .mod-top-left-space .workspace-tab-container {
-    border-left: var(--tab-outline-width) solid var(--tab-outline-color);
+  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root.mod-vertical > :is(.workspace-tabs, .workspace-split) ~ :is(.workspace-tabs, .workspace-split),
+  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-split.mod-vertical > :is(.workspace-tabs, .workspace-split) ~ :is(.workspace-tabs, .workspace-split) {
+    --lumines-left-edge: 0px;
+  }
+
+  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
+    border-left: var(--lumines-left-edge, var(--tab-outline-width)) solid var(--tab-outline-color);
+  }
+
+  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .mod-top-left-space > .workspace-tab-container {
     border-top-left-radius: var(--radius-m);
     border-bottom-left-radius: var(--radius-m);
   }
 
-  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-horizontal:has(> .mod-top-left-space) > .workspace-tabs:not(.mod-top) .workspace-tab-header-container,
-  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-horizontal:has(> .mod-top-left-space) > .workspace-tabs .workspace-tab-container {
-    border-left: var(--tab-outline-width) solid var(--tab-outline-color);
-  }
-
-  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-horizontal > .mod-top-left-space:has(~ :is(.workspace-tabs, .workspace-split)) .workspace-tab-container {
+  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-split.mod-horizontal > .mod-top-left-space:has(~ :is(.workspace-tabs, .workspace-split)) > .workspace-tab-container {
     border-bottom-left-radius: 0;
   }
 
-  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-horizontal:has(> .mod-top-left-space) > .workspace-tabs:not(:has(~ :is(.workspace-tabs, .workspace-split))) .workspace-tab-container {
+  body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root .workspace-split.mod-horizontal:has(> .mod-top-left-space) > .workspace-tabs:not(:has(~ :is(.workspace-tabs, .workspace-split))) > .workspace-tab-container {
     border-bottom-left-radius: var(--radius-m);
   }
 
-  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .mod-top-right-space .workspace-tab-container {
-    border-right: var(--tab-outline-width) solid var(--tab-outline-color);
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root.mod-vertical > :is(.workspace-tabs, .workspace-split):has(~ :is(.workspace-tabs, .workspace-split)),
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-split.mod-vertical > :is(.workspace-tabs, .workspace-split):has(~ :is(.workspace-tabs, .workspace-split)) {
+    --lumines-right-edge: 0px;
+  }
+
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-tabs > .workspace-tab-container {
+    border-right: var(--lumines-right-edge, var(--tab-outline-width)) solid var(--tab-outline-color);
+  }
+
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .mod-top-right-space > .workspace-tab-container {
     border-top-right-radius: var(--radius-m);
     border-bottom-right-radius: var(--radius-m);
   }
 
-  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-horizontal:has(> .mod-top-right-space) > .workspace-tabs:not(.mod-top) .workspace-tab-header-container,
-  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-horizontal:has(> .mod-top-right-space) > .workspace-tabs .workspace-tab-container {
-    border-right: var(--tab-outline-width) solid var(--tab-outline-color);
-  }
-
-  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-horizontal > .mod-top-right-space:has(~ :is(.workspace-tabs, .workspace-split)) .workspace-tab-container {
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-split.mod-horizontal > .mod-top-right-space:has(~ :is(.workspace-tabs, .workspace-split)) > .workspace-tab-container {
     border-bottom-right-radius: 0;
   }
 
-  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-horizontal:has(> .mod-top-right-space) > .workspace-tabs:not(:has(~ :is(.workspace-tabs, .workspace-split))) .workspace-tab-container {
+  body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root .workspace-split.mod-horizontal:has(> .mod-top-right-space) > .workspace-tabs:not(:has(~ :is(.workspace-tabs, .workspace-split))) > .workspace-tab-container {
     border-bottom-right-radius: var(--radius-m);
   }
 }

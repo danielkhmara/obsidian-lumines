@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "dev": "node build.mjs --watch"
+    "dev": "node build.mjs --watch",
+    "release:info": "node build.mjs --release-info"
   },
   "devDependencies": {
     "sass": "^2.3.0"

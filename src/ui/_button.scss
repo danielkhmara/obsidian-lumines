@@ -1,0 +1,5 @@
+/* SECTION: Button */
+button:not(.clickable-icon),
+button:not(.clickable-icon):hover {
+   box-shadow: none;
+}

@@ -1,0 +1,18 @@
+/* SECTION: Callouts */
+.callout-content p,
+.markdown-rendered ul,
+.markdown-rendered ol {
+   margin-bottom: 0;
+}
+
+.lucide-chevron-down {
+   color: var(--callout-title-color);
+}
+
+.callout-title-inner {
+   margin-inline-start: 0.3em;
+}
+
+.callout-content ul li {
+   margin-inline-start: 1.7em;
+}

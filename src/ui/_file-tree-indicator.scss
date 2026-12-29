@@ -1,0 +1,30 @@
+/* SECTION: File Tree Indicator */
+.nav-file-tag {
+   color: var(--color-accent);
+   margin-left: -6%;
+   margin-right: var(--size-4-6);
+}
+
+.tree-item-inner {
+   text-overflow: ellipsis;
+   margin-right: var(--size-4-6);
+}
+
+:is(.nav-file-title, .bookmark)::after {
+   position: relative;
+   content: '';
+   width: 6px;
+   height: 6px;
+   opacity: 0.1;
+   flex-shrink: 0;
+   border-radius: 50%;
+   margin-right: 15px;
+   margin-inline-start: auto;
+   transform: translateY(-50%);
+   background-color: var(--color-base-70);
+   transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+:is(.nav-file-title, .bookmark):is(:hover, .is-active)::after {
+   opacity: 1;
+}

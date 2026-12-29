@@ -1,0 +1,181 @@
+/* SECTION: Dataview Plugin */
+a.tag {
+   display: block;
+   width: auto;
+   max-width: fit-content;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+ul.dataview-ul {
+   list-style: none;
+   padding-inline-start: 0;
+}
+
+.dataview.list-view-ul {
+   margin-bottom: revert;
+}
+
+.dataview-result-list-li {
+   margin-left: 0 !important;
+}
+
+.dataview .external-link {
+   display: block;
+   overflow: hidden;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+}
+
+.block-language-dataview.node-insert-event > table > tbody > tr > td > ul > li {
+   margin-inline-start: 0px;
+}
+
+.dataview.table-view-table {
+   box-sizing: border-box;
+   min-width: max-content;
+   margin-block: 0;
+   --cell-padding-x: 1rem;
+   --cell-padding-y: 10px;
+}
+
+.block-language-dataview,
+.cm-preview-code-block.cm-embed-block.markdown-rendered:not(:has(.block-language-dataviewjs .callout)) {
+   outline: 1px solid var(--background-primary-alt) !important;
+   border-radius: var(--radius-m) !important;
+}
+
+.markdown-source-view.is-live-preview :is(.cm-preview-code-block, .el-pre):has(.block-language-dataviewjs .callout) {
+   padding-block: 0;
+}
+
+.markdown-source-view.is-live-preview .block-language-dataviewjs:has(.callout),
+.markdown-source-view.is-live-preview .block-language-dataviewjs :is(p, span, .el-div):has(.callout):not(.callout, .block-language-dataviewjs .callout *) {
+   margin-block: 0;
+   padding-block: 0;
+}
+
+.markdown-source-view.is-live-preview .block-language-dataviewjs .callout:not(.block-language-dataviewjs .callout .callout) {
+   margin-block: 0;
+}
+
+.dataview.small-text {
+   color: var(--text-faint);
+}
+
+.dataview.table-view-table > thead > tr > th {
+   cursor: default;
+   white-space: nowrap;
+   padding: 0.5rem var(--cell-padding-x);
+   border-bottom: 1px solid var(--background-primary-alt);
+   background-color: var(--background-primary);
+}
+
+.dataview.table-view-table:has(> thead > tr > th:nth-child(4)) {
+   table-layout: auto;
+}
+
+.dataview.table-view-table:not(:has(> thead > tr > th:nth-child(4))) {
+   table-layout: fixed;
+}
+
+.dataview.table-view-table th,
+.dataview.table-view-table td {
+   min-width: 5rem;
+   max-width: 14.5rem;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+   .dataview.table-view-table th,
+   .dataview.table-view-table td {
+      --font-text-diff-size: calc(16 - (var(--font-text-size) / 1px));
+      max-width: calc((14.5rem + (var(--font-text-diff-size) * 1rem)) / 2);
+   }
+}
+
+.dataview.table-view-table > tbody > tr > td {
+   cursor: default;
+   padding: var(--cell-padding-y) var(--cell-padding-x);
+}
+
+.dataview.table-view-table > tbody > tr > td span {
+   white-space: normal;
+}
+
+.dataview.table-view-table > tbody > tr,
+.dataview.table-view-table > tbody > tr:hover {
+   background-color: var(--background-secondary);
+}
+
+.dataview.table-view-table > tbody > tr:nth-child(2n),
+.dataview.table-view-table > tbody > tr:hover:nth-child(2n) {
+   background-color: var(--background-primary) !important;
+}
+
+.dataview.result-group {
+   padding-left: 0;
+   padding: 0.5rem 0 0.5rem;
+}
+
+.dataview.dataview-error {
+   position: relative;
+   overflow: hidden;
+   border: none;
+   font-size: 0.6em;
+   font-weight: 600;
+   background-color: transparent;
+   font-family: var(--font-default);
+}
+
+.dataview.dataview-error::before {
+   position: absolute;
+   content: '';
+   inset: -20%;
+   background:
+      radial-gradient(
+         circle at 50% 100%,
+         hsla(var(--primary-red), 0.15) 0%,
+         transparent 60%
+      );
+   animation:
+      cosmic-pulse 8s cubic-bezier(0.4, 0, 0.2, 1) infinite,
+      gentle-drift 16s linear infinite;
+   opacity: 0.7;
+   filter: blur(8px);
+}
+
+.dataview.dataview-error-box {
+   position: relative;
+   overflow: hidden;
+   border: none;
+   font-size: 0.6em;
+   font-weight: 600;
+}
+
+.dataview.dataview-error-box::before {
+   position: absolute;
+   content: '';
+   inset: -20%;
+   background:
+      radial-gradient(
+         circle at 50% 100%,
+         hsla(var(--primary-red), 0.15) 0%,
+         transparent 60%
+      );
+   animation:
+      cosmic-pulse 8s cubic-bezier(0.4, 0, 0.2, 1) infinite,
+      gentle-drift 16s linear infinite;
+   opacity: 0.7;
+   filter: blur(8px);
+}
+
+@keyframes cosmic-pulse {
+   0%, 100% {
+      opacity: 0.4;
+      transform: scale(0.95);
+   }
+   50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+   }
+}

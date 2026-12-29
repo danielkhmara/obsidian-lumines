@@ -1,0 +1,18 @@
+/* SECTION: Bases Plugin */
+.bases-cards-label,
+.bases-table-header-name {
+   font-weight: var(--font-weight-table-titles);
+}
+
+.metadata-input-longtext:empty:before {
+   color: var(--text-faint);
+}
+
+.bases-view .bases-td a.internal-link {
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.bases-view {
+   scrollbar-gutter: auto;
+}

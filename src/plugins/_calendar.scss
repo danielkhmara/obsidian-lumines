@@ -1,0 +1,20 @@
+/* SECTION: Calendar Plugin */
+.calendar col:first-child {
+   width: 2.4em;
+}
+
+.nav.svelte-1vwr9dd {
+   padding-right: 0 !important;
+}
+
+.title.svelte-1vwr9dd {
+   font-size: var(--h3-size) !important;
+}
+
+.is-mobile .title.svelte-1vwr9dd {
+   padding-left: 0.4em;
+}
+
+.reset-button.svelte-1vwr9dd {
+   display: none;
+}

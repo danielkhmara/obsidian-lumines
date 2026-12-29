@@ -1,0 +1,40 @@
+/* SECTION: Mobile */
+@media (max-width: 768px) and (hover: none) {
+   /* SUBSECTION: Sidebar Title */
+   .workspace-drawer-header-name-text {
+      white-space: nowrap;
+      font-size: 1.1rem !important;
+   }
+
+   .workspace-drawer-header-info {
+      font-size: 0.9rem;
+   }
+
+   /* SUBSECTION: Sidebar Files */
+   .workspace-drawer-active-tab-header,
+   .workspace-drawer-active-tab-header:hover,
+   .workspace-drawer-active-tab-header:focus,
+   .workspace-drawer-active-tab-header:active {
+      background-color: transparent;
+   }
+
+   .tree-item-self.is-clickable.nav-file-title.tappable,
+   .tree-item-self.is-clickable.nav-file-title.tappable:hover,
+   .tree-item-self.is-clickable.nav-file-title.tappable:active,
+   .tree-item-self.is-clickable.nav-file-title.tappable:focus-visible,
+   .tree-item-self.is-clickable.mod-collapsible.nav-folder-title,
+   .tree-item-self.is-clickable.mod-collapsible.nav-folder-title:hover,
+   .tree-item-self.is-clickable.mod-collapsible.nav-folder-title:active,
+   .tree-item-self.is-clickable.mod-collapsible.nav-folder-title:focus-visible {
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background: transparent;
+   }
+
+   /* SUBSECTION: Sidebar Icons & Search Plugin */
+   .workspace-drawer-active-tab-chevron,
+   .search-empty-state {
+      display: none;
+   }
+}

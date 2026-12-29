@@ -1,0 +1,8 @@
+/* SECTION: Checkbox */
+.checkbox-container:not(.is-enabled) {
+   background-color: var(--components-background);
+}
+
+.checkbox-container:not(.is-enabled):hover {
+   background-color: var(--components-background-hover);
+}

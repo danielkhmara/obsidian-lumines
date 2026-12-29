@@ -1,0 +1,8 @@
+/* SECTION: Sidebar */
+.tree-item-inner {
+   margin-left: 2px;
+}
+
+body:not(.is-mobile) .workspace-leaf.mod-active .tree-item-self.has-focus {
+   box-shadow: none;
+}

@@ -1,0 +1,38 @@
+/* SECTION: Color Themes */
+/* SUBSECTION: Dark Theme Variables */
+.theme-dark,
+.is-mobile.theme-dark {
+   --color-base-00: hsl(0, 0%, 11%);
+   --color-base-05: hsl(0, 0%, 14%);
+   --color-base-10: hsl(0, 0%, 17%);
+   --color-base-20: hsl(0, 0%, 20%);
+   --color-base-25: hsl(0, 0%, 25%);
+   --color-base-30: hsl(0, 0%, 30%);
+   --color-base-35: hsl(0, 0%, 35%);
+   --color-base-40: hsl(0, 0%, 40%);
+   --color-base-50: hsl(0, 0%, 50%);
+   --color-base-60: hsl(0, 0%, 60%);
+   --color-base-70: hsl(0, 0%, 90%);
+   --color-base-80: hsl(0, 0%, 93%);
+   --color-base-90: hsl(0, 0%, 96%);
+   --color-base-100: hsl(0, 0%, 99%);
+}
+
+/* SUBSECTION: Light Theme Variables */
+.theme-light,
+.is-mobile.theme-light {
+   --color-base-00: hsl(0, 0%, 99%);
+   --color-base-05: hsl(0, 0%, 96%);
+   --color-base-10: hsl(0, 0%, 93%);
+   --color-base-20: hsl(0, 0%, 90%);
+   --color-base-25: hsl(0, 0%, 85%);
+   --color-base-30: hsl(0, 0%, 80%);
+   --color-base-35: hsl(0, 0%, 75%);
+   --color-base-40: hsl(0, 0%, 70%);
+   --color-base-50: hsl(0, 0%, 60%);
+   --color-base-60: hsl(0, 0%, 50%);
+   --color-base-70: hsl(0, 0%, 20%);
+   --color-base-80: hsl(0, 0%, 17%);
+   --color-base-90: hsl(0, 0%, 14%);
+   --color-base-100: hsl(0, 0%, 11%);
+}

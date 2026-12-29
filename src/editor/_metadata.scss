@@ -1,0 +1,51 @@
+/* SECTION: Metadata */
+.metadata-container {
+   margin-bottom: var(--metadata-margin-bottom);
+}
+
+.metadata-properties-heading {
+   margin-bottom: calc(var(--metadata-margin-bottom) / 2);
+}
+
+.metadata-content {
+   padding: 8px;
+   border-radius: var(--radius-m);
+   background-color: var(--background-secondary) !important;
+   --background-modifier-form-field: transparent;
+   --background-modifier-form-field-hover: transparent;
+}
+
+.multi-select-input {
+   min-width: 1px;
+}
+
+.metadata-property-key,
+.metadata-property-value {
+   border: none;
+}
+
+.metadata-property-value :is(.external-link, .metadata-link) {
+   overflow: hidden;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+}
+
+.metadata-property:focus-within {
+   box-shadow: none;
+}
+
+.metadata-property .metadata-property-icon .svg-icon {
+   content: '';
+   width: var(--custom-icon-size);
+   height: var(--custom-icon-size);
+   background-color: var(--metadata-label-text-color);
+   mask-size: contain;
+   mask-position: center;
+   mask-repeat: no-repeat;
+   mask-image: var(--metadata-icon-mask);
+   -webkit-mask-size: contain;
+   -webkit-mask-position: center;
+   -webkit-mask-repeat: no-repeat;
+   -webkit-mask-image: var(--metadata-icon-mask);
+   stroke: none;
+}

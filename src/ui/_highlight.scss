@@ -1,0 +1,26 @@
+/* SECTION: Highlight */
+.search-result-file-matched-text,
+.cm-s-obsidian span.cm-highlight,
+:is(.markdown-preview-view, .markdown-rendered) mark {
+   padding-inline: 3px;
+   border-radius: var(--radius-s);
+   color: inherit;
+}
+
+.cm-s-obsidian span.cm-formatting-highlight + .cm-highlight,
+.cm-s-obsidian span.cm-formatting-highlight + .cm-highlight.cm-em,
+.cm-s-obsidian span.cm-formatting-highlight + .cm-highlight.cm-strong,
+.cm-s-obsidian span.cm-formatting-highlight + .cm-highlight.cm-highlight.cm-em {
+   padding-inline: 0;
+   border-radius: 0;
+}
+
+.cm-s-obsidian span.cm-formatting-highlight.cm-highlight {
+   padding: 0 0 0 3px;
+   border-radius: var(--radius-s) 0 0 var(--radius-s);
+}
+
+.cm-s-obsidian .cm-highlight + span.cm-formatting-highlight.cm-highlight {
+   padding: 0 3px 0 0;
+   border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "obsidian-lumines",
+  "private": true,
+  "scripts": {
+    "build": "sass --no-source-map --no-charset --no-error-css src/theme.scss theme.css",
+    "dev": "npm run build -- --watch"
+  },
+  "devDependencies": {
+    "sass": "^2.3.0"
+  }
+}

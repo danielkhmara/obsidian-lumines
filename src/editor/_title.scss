@@ -1,0 +1,14 @@
+/* SECTION: Title */
+.view-header-title {
+   margin: 0 auto;
+   max-width: 80%;
+   text-align: center;
+}
+
+.view-content .inline-title {
+   max-width: 100%;
+   overflow: hidden;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+   margin-bottom: var(--filename-margin-bottom);
+}

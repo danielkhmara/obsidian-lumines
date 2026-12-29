@@ -1,0 +1,272 @@
+/* SECTION: Global Variables */
+body {
+   /* SUBSECTION: Accent and Color Palette HSL */
+   --accent-h: 259.1;
+   --accent-s: 89.9%;
+   --accent-l: 69.9%;
+
+   --red-h: 0;
+   --red-s: 94%;
+   --red-l: 65%;
+   --orange-h: 31;
+   --orange-s: 100%;
+   --orange-l: 65%;
+   --yellow-h: 47;
+   --yellow-s: 100%;
+   --yellow-l: 62%;
+   --lime-h: 82;
+   --lime-s: 75%;
+   --lime-l: 69%;
+   --green-h: 130;
+   --green-s: 61%;
+   --green-l: 64%;
+   --cyan-h: 187;
+   --cyan-s: 69%;
+   --cyan-l: 55%;
+   --sky-h: 206;
+   --sky-s: 96%;
+   --sky-l: 72%;
+   --blue-h: 207;
+   --blue-s: 86%;
+   --blue-l: 57%;
+   --indigo-h: 228;
+   --indigo-s: 96%;
+   --indigo-l: 72%;
+   --violet-h: 259;
+   --violet-s: 90%;
+   --violet-l: 70%;
+   --pink-h: 339;
+   --pink-s: 88%;
+   --pink-l: 74%;
+   --gray-h: 210;
+   --gray-s: 11%;
+   --gray-l: 71%;
+   --white-h: 0;
+   --white-s: 0%;
+   --white-l: 100%;
+
+   --primary-red: var(--red-h), var(--red-s), var(--red-l);
+   --primary-orange: var(--orange-h), var(--orange-s), var(--orange-l);
+   --primary-yellow: var(--yellow-h), var(--yellow-s), var(--yellow-l);
+   --primary-lime: var(--lime-h), var(--lime-s), var(--lime-l);
+   --primary-green: var(--green-h), var(--green-s), var(--green-l);
+   --primary-cyan: var(--cyan-h), var(--cyan-s), var(--cyan-l);
+   --primary-sky: var(--sky-h), var(--sky-s), var(--sky-l);
+   --primary-blue: var(--blue-h), var(--blue-s), var(--blue-l);
+   --primary-indigo: var(--indigo-h), var(--indigo-s), var(--indigo-l);
+   --primary-violet: var(--violet-h), var(--violet-s), var(--violet-l);
+   --primary-pink: var(--pink-h), var(--pink-s), var(--pink-l);
+   --primary-gray: var(--gray-h), var(--gray-s), var(--gray-l);
+   --primary-white: var(--white-h), var(--white-s), var(--white-l);
+
+   /* SUBSECTION: Background and Typography Colors */
+   --background-primary: var(--color-base-00);
+   --background-primary-alt: var(--color-base-10);
+   --background-secondary: var(--color-base-05);
+
+   --text-muted: var(--color-base-70);
+   --text-faint: var(--color-base-50);
+   --text-normal: var(--color-base-90);
+   --inline-title-color: var(--text-normal);
+
+   --nav-item-color: var(--text-muted);
+   --nav-item-color-hover: var(--text-muted);
+   --nav-item-color-active: var(--text-muted);
+
+   --components-background: var(--color-base-20);
+   --components-background-hover: var(--color-base-25);
+
+   /* SUBSECTION: UI Component Styling */
+   --custom-icon-size: 1.2em;
+   --filename-margin-bottom: 0.8rem;
+   --divider-color: var(--background-primary-alt);
+   --icon-color-active: var(--color-base-80);
+   --prompt-border-color: var(--background-primary-alt);
+   --table-header-background: var(--background-secondary);
+   --slider-track-background: var(--components-background);
+   --search-result-background: var(--background-secondary);
+   --collapse-icon-color-collapsed: var(--color-accent);
+
+   --modal-radius: var(--radius-m);
+   --modal-border-color: var(--divider-color);
+
+   --titlebar-background: var(--background-secondary);
+   --titlebar-background-focused: var(--background-secondary);
+
+   --background-modifier-border: var(--components-background);
+   --background-modifier-border-hover: transparent;
+   --background-modifier-border-focus: transparent;
+   --background-modifier-active-hover: transparent;
+   --background-modifier-form-field: var(--components-background) !important;
+
+   --dropdown-background: var(--components-background) !important;
+   --dropdown-background-hover: var(--components-background-hover) !important;
+   --interactive-normal: var(--components-background) !important;
+   --interactive-hover: var(--components-background-hover) !important;
+
+   /* SUBSECTION: Border Radius */
+   --radius-s: 4px;
+   --radius-m: 8px;
+   --radius-l: 12px;
+
+   /* SUBSECTION: Headings Typography */
+   --h1-color: var(--color-accent);
+   --h2-color: var(--color-accent);
+   --h3-color: var(--color-accent);
+   --h4-color: var(--color-accent);
+   --h5-color: var(--color-accent);
+   --h6-color: var(--color-accent);
+
+   --h1-size: 1.5em;
+   --h2-size: 1.4em;
+   --h3-size: 1.3em;
+   --h4-size: 1.2em;
+   --h5-size: 1.1em;
+   --h6-size: 1.0em;
+
+   --header-padding-top: 0.3em;
+
+   /* SUBSECTION: Settings Layout */
+   --setting-items-radius: var(--radius-l);
+   --setting-items-background: var(--background-secondary);
+
+   /* SUBSECTION: Markdown Typography */
+   --hr-color: var(--background-primary-alt);
+   --tag-color: var(--color-accent);
+   --bold-color: var(--color-accent);
+   --italic-color: var(--color-accent);
+   --blockquote-border-color: var(--color-accent);
+
+   /* SUBSECTION: Metadata */
+   --pill-color-remove: var(--text-faint);
+   --metadata-label-text-color: var(--text-muted);
+   --metadata-input-text-color: var(--text-normal);
+   --metadata-property-radius: var(--radius-m);
+   --metadata-property-radius-hover: var(--radius-m);
+   --metadata-property-radius-focus: var(--radius-m);
+   --metadata-margin-bottom: var(--filename-margin-bottom);
+   --metadata-padding: 0;
+
+   --metadata-background: transparent;
+   --metadata-border-color: transparent;
+   --metadata-divider-color: transparent;
+   --metadata-divider-color-hover: transparent;
+   --metadata-divider-color-focus: transparent;
+   --metadata-label-background: transparent;
+   --metadata-label-background-hover: transparent;
+   --metadata-label-background-active: transparent;
+   --metadata-input-background: transparent;
+   --metadata-input-background-hover: transparent;
+   --metadata-input-background-active: transparent;
+   --metadata-property-background: transparent;
+   --metadata-property-background-hover: transparent;
+   --metadata-property-background-active: transparent;
+
+   /* SUBSECTION: Popover */
+   --popover-width: 500px;
+   --popover-height: 300px;
+
+   /* SUBSECTION: Callout */
+   --callout-padding: 24px;
+   --callout-border-width: 1px;
+   --embed-block-shadow-hover: none;
+   --callout-radius: var(--radius-m);
+   --callout-background-color-opacity: 0.1;
+
+   /* SUBSECTION: Checkbox */
+   --checkbox-radius: 35%;
+   --checkbox-color: var(--interactive-accent);
+   --checkbox-color-hover: var(--interactive-accent-hover);
+   --checkbox-border-color: var(--checklist-done-color);
+   --checkbox-border-color-hover: var(--color-accent);
+   --checklist-done-decoration: none;
+   --checklist-done-color: var(--text-faint);
+
+   /* SUBSECTION: Codeblock */
+   --code-radius: var(--radius-m);
+   --code-normal: var(--color-base-80);
+   --code-comment: var(--text-faint);
+   --code-operator: var(--color-base-80);
+   --code-background: var(--background-secondary);
+   --code-punctuation: var(--color-base-70);
+   --code-border-color: var(--background-primary-alt);
+   --code-border-width: 1px;
+
+   --code-tag: rgb(224, 108, 117);
+   --code-value: rgb(198, 120, 221);
+   --code-string: rgb(229, 192, 123);
+   --code-keyword: rgb(86, 182, 194);
+   --code-property: rgb(86, 182, 194);
+   --code-function: rgb(152, 195, 121);
+   --code-important: rgb(198, 120, 221);
+
+   /* SUBSECTION: Scrollbar */
+   --scrollbar-thumb-bg: rgba(var(--mono-rgb-100), 0.05);
+   --scrollbar-active-thumb-bg: rgba(var(--mono-rgb-100), 0.1);
+
+   /* SUBSECTION: Workspace */
+   --nav-item-background-hover: transparent;
+   --nav-item-background-active: transparent;
+   --nav-indentation-guide-color: rgba(var(--mono-rgb-100), 0.07);
+
+   /* SUBSECTION: Workspace Tabs */
+   --tab-text-color: var(--text-faint);
+   --tab-text-color-active: var(--text-muted);
+   --tab-text-color-focused: var(--text-faint);
+   --tab-text-color-focused-active: var(--text-faint);
+   --tab-text-color-focused-active-current: var(--text-normal);
+   --tab-curve: var(--radius-m);
+   --tab-radius: var(--radius-s);
+   --tab-radius-active: var(--radius-m) var(--radius-m) 0 0;
+   --tab-outline-color: var(--divider-color);
+
+   /* SUBSECTION: Table Typography */
+   --font-weight-table-titles: 700;
+
+   /* SUBSECTION: Input Fields */
+   --input-radius: var(--radius-m);
+
+   /* SUBSECTION: Links Appearance */
+   --link-decoration: none;
+   --link-decoration-hover: none;
+   --link-external-decoration: none;
+   --link-external-decoration-hover: none;
+   --link-color: var(--color-accent);
+   --link-external-color: var(--color-accent);
+
+   /* SUBSECTION: Graph Plugin */
+   --graph-controls-width: 240px;
+   --graph-text: var(--text-normal);
+   --graph-node: var(--color-base-70);
+   --graph-node-tag: var(--color-accent);
+   --graph-node-unresolved: var(--text-faint);
+   --graph-node-attachment: hsl(var(--primary-yellow));
+   --graph-node-focused: var(--background-modifier-border-focus);
+   --graph-line: var(--color-base-30, var(--background-modifier-border-focus));
+
+   /* SUBSECTION: Bases Plugin */
+   --bases-embed-border-color: var(--background-primary-alt);
+   --bases-embed-border-radius: var(--radius-m);
+   --bases-table-container-border-width: 1px;
+   --bases-table-container-border-radius: var(--radius-m);
+   --bases-table-header-weight: var(--font-weight);
+   --bases-table-header-color: var(--text-muted);
+   --bases-table-header-icon-display: none;
+   --bases-table-header-background: var(--background-primary);
+   --bases-table-header-background-hover: none;
+   --bases-table-border-color: var(--bases-embed-border-color);
+   --bases-table-row-background-hover: var(--background-secondary);
+   --bases-table-text-size: var(--font-smaller);
+   --bases-table-cell-radius-active: 2px;
+   --bases-table-cell-shadow-active: 0 0 0 2px var(--interactive-accent);
+   --bases-table-cell-background-active: var(--background-secondary);
+   --bases-table-cell-background-disabled: transparent;
+   --bases-cards-container-background: transparent;
+   --bases-cards-background: var(--background-secondary);
+   --bases-cards-cover-background: var(--background-primary-alt);
+   --bases-cards-line-height: 24px;
+   --bases-cards-border-width: 1px;
+   --bases-cards-shadow: 0 0 0 1px var(--bases-embed-border-color);
+   --bases-cards-shadow-hover: 0 0 0 1px var(--color-accent);
+   --bases-cards-text-size: var(--font-smaller);
+}

@@ -1,0 +1,14 @@
+/* SECTION: Media */
+img,
+video {
+   max-width: 100%;
+   border-radius: var(--radius-m);
+}
+
+.image-embed::after,
+.video-embed::after {
+   display: block;
+   content: attr(src);
+   color: var(--text-muted);
+   font-size: var(--font-smaller);
+}

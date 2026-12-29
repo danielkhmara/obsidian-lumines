@@ -322,7 +322,7 @@ body {
   --bases-table-header-color: var(--text-muted);
   --bases-table-header-icon-display: none;
   --bases-table-header-background: var(--background-primary);
-  --bases-table-header-background-hover: none;
+  --bases-table-header-background-hover: transparent;
   --bases-table-border-color: var(--bases-embed-border-color);
   --bases-table-row-background-hover: var(--background-secondary);
   --bases-table-text-size: var(--font-smaller);

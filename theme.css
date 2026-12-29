@@ -6218,7 +6218,7 @@ input[type=checkbox]:checked::after {
   display: none;
 }
 
-.hide-button-search-settings .search-row .clickable-icon:has(.svg-icon.lucide-sliders-horizontal) {
+.hide-button-search-settings .search-row > .clickable-icon.nav-action-button {
   display: none;
 }
 
@@ -6560,10 +6560,10 @@ settings:
    -
       id: hide-button-search-settings
       type: class-toggle
-      title: '"Search settings" button'
-      title.ru: Кнопка «Настройки поиска»
-      description: Hide "Search settings" button.
-      description.ru: Скрыть кнопку «Настройки поиска».
+      title: More options in Search
+      title.ru: Кнопка «Ещё» в поиске
+      description: Hide the More options button in the search bar.
+      description.ru: Скрыть кнопку «Ещё» в строке поиска.
    -
       type: heading
       level: 2

@@ -544,7 +544,7 @@ body .inline-field-value {
 }
 
 /* SECTION: Dataview Plugin */
-a.tag {
+:where(.dataview, .block-language-dataview, .block-language-dataviewjs) a.tag {
   display: block;
   width: auto;
   max-width: fit-content;
@@ -587,7 +587,7 @@ ul.dataview-ul {
 }
 
 .block-language-dataview,
-body .cm-preview-code-block.cm-embed-block.markdown-rendered:not(:has(.block-language-dataviewjs .callout)) {
+.cm-preview-code-block.cm-embed-block.markdown-rendered:has(.block-language-dataviewjs):not(:has(.block-language-dataviewjs .callout)) {
   outline: 1px solid var(--background-primary-alt);
   border-radius: var(--radius-m);
 }

@@ -4,7 +4,10 @@ import { compile } from 'sass';
 function build() {
   const { css } = compile('src/theme.scss', { charset: false });
   // Sass omits the blank line after comments and some at-rules.
-  const formatted = css.replace(/\n+(?=\/\* SECTION: )/g, '\n\n');
+  const formatted = css
+    .replace(/\n+(?=\/\* SECTION: )/g, '\n\n')
+    .replace(/([;}])\n(?= *\/\* SUBSECTION: )/g, '$1\n\n')
+    .replace(/^( *})\n(?= *[^}\s])/gm, '$1\n\n');
   writeFileSync('theme.css', formatted + '\n');
   console.log('Built theme.css');
 }

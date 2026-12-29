@@ -17,7 +17,7 @@ function build() {
   writeFileSync('theme.css', formatted + '\n');
   console.log(`Built theme.css • Lumines ${version} • Obsidian >= ${minAppVersion}`);
   if (process.argv.includes('--release-info')) {
-    console.log(`Tag: ${version}\nRelease: Lumines ${version}`);
+    console.log(`Tag: ${version}\nRelease: ${version}`);
   }
 }
 

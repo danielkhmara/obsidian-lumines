@@ -5295,6 +5295,12 @@ input[type=checkbox]:checked:hover {
 }
 
 input[type=checkbox]:checked::after {
+  /* SUBSECTION: Native Checkbox Icons */
+  --checkbox-icon-color: hsl(var(--checkbox-icon-color-h), var(--checkbox-icon-color-s), var(--checkbox-icon-color-l));
+  --checkbox-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22currentColor%22%20class=%22icon%20icon-tabler%20icons-tabler-filled%20icon-tabler-square-rounded-check%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M12%202c-.218%200%20-.432%20.002%20-.642%20.005l-.616%20.017l-.299%20.013l-.579%20.034l-.553%20.046c-4.785%20.464%20-6.732%202.411%20-7.196%207.196l-.046%20.553l-.034%20.579c-.005%20.098%20-.01%20.198%20-.013%20.299l-.017%20.616l-.004%20.318l-.001%20.324c0%20.218%20.002%20.432%20.005%20.642l.017%20.616l.013%20.299l.034%20.579l.046%20.553c.464%204.785%202.411%206.732%207.196%207.196l.553%20.046l.579%20.034c.098%20.005%20.198%20.01%20.299%20.013l.616%20.017l.642%20.005l.642%20-.005l.616%20-.017l.299%20-.013l.579%20-.034l.553%20-.046c4.785%20-.464%206.732%20-2.411%207.196%20-7.196l.046%20-.553l.034%20-.579c.005%20-.098%20.01%20-.198%20.013%20-.299l.017%20-.616l.005%20-.642l-.005%20-.642l-.017%20-.616l-.013%20-.299l-.034%20-.579l-.046%20-.553c-.464%20-4.785%20-2.411%20-6.732%20-7.196%20-7.196l-.553%20-.046l-.579%20-.034a28.058%2028.058%200%200%200%20-.299%20-.013l-.616%20-.017l-.318%20-.004l-.324%20-.001zm2.293%207.293a1%201%200%200%201%201.497%201.32l-.083%20.094l-4%204a1%201%200%200%201%20-1.32%20.083l-.094%20-.083l-2%20-2a1%201%200%200%201%201.32%20-1.497l.094%20.083l1.293%201.292l3.293%20-3.292z%22%20fill=%22currentColor%22%20/%3E%3C/svg%3E);
+  --checkbox-icon-color-h: var(--accent-h);
+  --checkbox-icon-color-s: var(--accent-s);
+  --checkbox-icon-color-l: var(--accent-l);
   content: "";
   background-color: var(--checkbox-icon-color, currentColor);
   -webkit-mask: var(--checkbox-icon-mask) center / 120% no-repeat;
@@ -5303,15 +5309,6 @@ input[type=checkbox]:checked::after {
 
 input[type=checkbox]:checked:hover::after {
   background-color: hsl(calc(var(--checkbox-icon-color-h) - 3), calc(var(--checkbox-icon-color-s) * 1.02), calc(var(--checkbox-icon-color-l) * 1.15));
-}
-
-/* SUBSECTION: Native Checkbox Icons */
-input[type=checkbox]:checked::after {
-  --checkbox-icon-color: hsl(var(--checkbox-icon-color-h), var(--checkbox-icon-color-s), var(--checkbox-icon-color-l));
-  --checkbox-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22currentColor%22%20class=%22icon%20icon-tabler%20icons-tabler-filled%20icon-tabler-square-rounded-check%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M12%202c-.218%200%20-.432%20.002%20-.642%20.005l-.616%20.017l-.299%20.013l-.579%20.034l-.553%20.046c-4.785%20.464%20-6.732%202.411%20-7.196%207.196l-.046%20.553l-.034%20.579c-.005%20.098%20-.01%20.198%20-.013%20.299l-.017%20.616l-.004%20.318l-.001%20.324c0%20.218%20.002%20.432%20.005%20.642l.017%20.616l.013%20.299l.034%20.579l.046%20.553c.464%204.785%202.411%206.732%207.196%207.196l.553%20.046l.579%20.034c.098%20.005%20.198%20.01%20.299%20.013l.616%20.017l.642%20.005l.642%20-.005l.616%20-.017l.299%20-.013l.579%20-.034l.553%20-.046c4.785%20-.464%206.732%20-2.411%207.196%20-7.196l.046%20-.553l.034%20-.579c.005%20-.098%20.01%20-.198%20.013%20-.299l.017%20-.616l.005%20-.642l-.005%20-.642l-.017%20-.616l-.013%20-.299l-.034%20-.579l-.046%20-.553c-.464%20-4.785%20-2.411%20-6.732%20-7.196%20-7.196l-.553%20-.046l-.579%20-.034a28.058%2028.058%200%200%200%20-.299%20-.013l-.616%20-.017l-.318%20-.004l-.324%20-.001zm2.293%207.293a1%201%200%200%201%201.497%201.32l-.083%20.094l-4%204a1%201%200%200%201%20-1.32%20.083l-.094%20-.083l-2%20-2a1%201%200%200%201%201.32%20-1.497l.094%20.083l1.293%201.292l3.293%20-3.292z%22%20fill=%22currentColor%22%20/%3E%3C/svg%3E);
-  --checkbox-icon-color-h: var(--accent-h);
-  --checkbox-icon-color-s: var(--accent-s);
-  --checkbox-icon-color-l: var(--accent-l);
 }
 
 /* SUBSECTION: Custom Checkbox Icons */

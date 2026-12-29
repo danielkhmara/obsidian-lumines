@@ -189,14 +189,8 @@
    width: var(--custom-icon-size);
    height: var(--custom-icon-size);
    background-color: var(--callout-icon-color, currentColor);
-   mask-size: contain;
-   mask-position: center;
-   mask-repeat: no-repeat;
-   mask-image: var(--callout-icon-mask);
-   -webkit-mask-size: contain;
-   -webkit-mask-position: center;
-   -webkit-mask-repeat: no-repeat;
-   -webkit-mask-image: var(--callout-icon-mask);
+   -webkit-mask: var(--callout-icon-mask) center / contain no-repeat;
+   mask: var(--callout-icon-mask) center / contain no-repeat;
 }
 
 /* SUBSECTION: Native Callout Icons */

@@ -744,14 +744,8 @@ ul.dataview-ul {
   width: var(--custom-icon-size);
   height: var(--custom-icon-size);
   background-color: var(--metadata-label-text-color);
-  mask-size: contain;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-image: var(--metadata-icon-mask);
-  -webkit-mask-size: contain;
-  -webkit-mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-image: var(--metadata-icon-mask);
+  -webkit-mask: var(--metadata-icon-mask) center / contain no-repeat;
+  mask: var(--metadata-icon-mask) center / contain no-repeat;
   stroke: none;
 }
 
@@ -4663,14 +4657,8 @@ ul.dataview-ul {
   width: var(--custom-icon-size);
   height: var(--custom-icon-size);
   background-color: var(--callout-icon-color, currentColor);
-  mask-size: contain;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-image: var(--callout-icon-mask);
-  -webkit-mask-size: contain;
-  -webkit-mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-image: var(--callout-icon-mask);
+  -webkit-mask: var(--callout-icon-mask) center / contain no-repeat;
+  mask: var(--callout-icon-mask) center / contain no-repeat;
 }
 
 /* SUBSECTION: Native Callout Icons */
@@ -5315,14 +5303,8 @@ input[type=checkbox]:checked:hover {
 input[type=checkbox]:checked::after {
   content: "";
   background-color: var(--checkbox-icon-color, currentColor);
-  mask-size: 120%;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-image: var(--checkbox-icon-mask);
-  -webkit-mask-size: 120%;
-  -webkit-mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-image: var(--checkbox-icon-mask);
+  -webkit-mask: var(--checkbox-icon-mask) center / 120% no-repeat;
+  mask: var(--checkbox-icon-mask) center / 120% no-repeat;
 }
 
 input[type=checkbox]:checked:hover::after {

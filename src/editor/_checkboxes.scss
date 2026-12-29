@@ -8,14 +8,8 @@ input[type="checkbox"]:checked:hover {
 input[type="checkbox"]:checked::after {
    content: '';
    background-color: var(--checkbox-icon-color, currentColor);
-   mask-size: 120%;
-   mask-position: center;
-   mask-repeat: no-repeat;
-   mask-image: var(--checkbox-icon-mask);
-   -webkit-mask-size: 120%;
-   -webkit-mask-position: center;
-   -webkit-mask-repeat: no-repeat;
-   -webkit-mask-image: var(--checkbox-icon-mask);
+   -webkit-mask: var(--checkbox-icon-mask) center / 120% no-repeat;
+   mask: var(--checkbox-icon-mask) center / 120% no-repeat;
 }
 
 input[type="checkbox"]:checked:hover::after {

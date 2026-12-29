@@ -499,7 +499,7 @@ button:not(.clickable-icon):hover {
 }
 
 /* SECTION: (key:: value) */
-body .inline-field-standalone-value {
+body .dataview.inline-field-standalone-value {
   background-color: var(--background-primary-alt);
   border-radius: var(--radius-s);
 }

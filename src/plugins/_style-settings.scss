@@ -25,52 +25,10 @@
    color: var(--color-accent);
 }
 
-.folder-titles-red .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-red));
-}
-
-.folder-titles-orange .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-orange));
-}
-
-.folder-titles-yellow .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-yellow));
-}
-
-.folder-titles-lime .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-lime));
-}
-
-.folder-titles-green .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-green));
-}
-
-.folder-titles-cyan .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-cyan));
-}
-
-.folder-titles-sky .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-sky));
-}
-
-.folder-titles-blue .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-blue));
-}
-
-.folder-titles-indigo .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-indigo));
-}
-
-.folder-titles-violet .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-violet));
-}
-
-.folder-titles-pink .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-pink));
-}
-
-.folder-titles-gray .nav-folder .nav-folder-title {
-   color: hsl(var(--primary-gray));
+@each $color in "red", "orange", "yellow", "lime", "green", "cyan", "sky", "blue", "indigo", "violet", "pink", "gray" {
+   .folder-titles-#{$color} .nav-folder .nav-folder-title {
+      color: hsl(var(--primary-#{$color}));
+   }
 }
 
 .folder-titles-none .nav-folder .nav-folder-title {
@@ -149,148 +107,12 @@
 }
 
 /* SUBSECTION: Mobile Navbar Button Order */
-.order-navbar-button-nth-child-1-1 .mobile-navbar-action:nth-child(1) {
-   order: 1;
-}
-
-.order-navbar-button-nth-child-1-2 .mobile-navbar-action:nth-child(1) {
-   order: 2;
-}
-
-.order-navbar-button-nth-child-1-3 .mobile-navbar-action:nth-child(1) {
-   order: 3;
-}
-
-.order-navbar-button-nth-child-1-4 .mobile-navbar-action:nth-child(1) {
-   order: 4;
-}
-
-.order-navbar-button-nth-child-1-5 .mobile-navbar-action:nth-child(1) {
-   order: 5;
-}
-
-.order-navbar-button-nth-child-1-6 .mobile-navbar-action:nth-child(1) {
-   order: 6;
-}
-
-.order-navbar-button-nth-child-2-1 .mobile-navbar-action:nth-child(2) {
-   order: 1;
-}
-
-.order-navbar-button-nth-child-2-2 .mobile-navbar-action:nth-child(2) {
-   order: 2;
-}
-
-.order-navbar-button-nth-child-2-3 .mobile-navbar-action:nth-child(2) {
-   order: 3;
-}
-
-.order-navbar-button-nth-child-2-4 .mobile-navbar-action:nth-child(2) {
-   order: 4;
-}
-
-.order-navbar-button-nth-child-2-5 .mobile-navbar-action:nth-child(2) {
-   order: 5;
-}
-
-.order-navbar-button-nth-child-2-6 .mobile-navbar-action:nth-child(2) {
-   order: 6;
-}
-
-.order-navbar-button-nth-child-3-1 .mobile-navbar-action:nth-child(3) {
-   order: 1;
-}
-
-.order-navbar-button-nth-child-3-2 .mobile-navbar-action:nth-child(3) {
-   order: 2;
-}
-
-.order-navbar-button-nth-child-3-3 .mobile-navbar-action:nth-child(3) {
-   order: 3;
-}
-
-.order-navbar-button-nth-child-3-4 .mobile-navbar-action:nth-child(3) {
-   order: 4;
-}
-
-.order-navbar-button-nth-child-3-5 .mobile-navbar-action:nth-child(3) {
-   order: 5;
-}
-
-.order-navbar-button-nth-child-3-6 .mobile-navbar-action:nth-child(3) {
-   order: 6;
-}
-
-.order-navbar-button-nth-child-4-1 .mobile-navbar-action:nth-child(4) {
-   order: 1;
-}
-
-.order-navbar-button-nth-child-4-2 .mobile-navbar-action:nth-child(4) {
-   order: 2;
-}
-
-.order-navbar-button-nth-child-4-3 .mobile-navbar-action:nth-child(4) {
-   order: 3;
-}
-
-.order-navbar-button-nth-child-4-4 .mobile-navbar-action:nth-child(4) {
-   order: 4;
-}
-
-.order-navbar-button-nth-child-4-5 .mobile-navbar-action:nth-child(4) {
-   order: 5;
-}
-
-.order-navbar-button-nth-child-4-6 .mobile-navbar-action:nth-child(4) {
-   order: 6;
-}
-
-.order-navbar-button-nth-child-5-1 .mobile-navbar-action:nth-child(5) {
-   order: 1;
-}
-
-.order-navbar-button-nth-child-5-2 .mobile-navbar-action:nth-child(5) {
-   order: 2;
-}
-
-.order-navbar-button-nth-child-5-3 .mobile-navbar-action:nth-child(5) {
-   order: 3;
-}
-
-.order-navbar-button-nth-child-5-4 .mobile-navbar-action:nth-child(5) {
-   order: 4;
-}
-
-.order-navbar-button-nth-child-5-5 .mobile-navbar-action:nth-child(5) {
-   order: 5;
-}
-
-.order-navbar-button-nth-child-5-6 .mobile-navbar-action:nth-child(5) {
-   order: 6;
-}
-
-.order-navbar-button-nth-child-6-1 .mobile-navbar-action:nth-child(6) {
-   order: 1;
-}
-
-.order-navbar-button-nth-child-6-2 .mobile-navbar-action:nth-child(6) {
-   order: 2;
-}
-
-.order-navbar-button-nth-child-6-3 .mobile-navbar-action:nth-child(6) {
-   order: 3;
-}
-
-.order-navbar-button-nth-child-6-4 .mobile-navbar-action:nth-child(6) {
-   order: 4;
-}
-
-.order-navbar-button-nth-child-6-5 .mobile-navbar-action:nth-child(6) {
-   order: 5;
-}
-
-.order-navbar-button-nth-child-6-6 .mobile-navbar-action:nth-child(6) {
-   order: 6;
+@for $button from 1 through 6 {
+   @for $position from 1 through 6 {
+      .order-navbar-button-nth-child-#{$button}-#{$position} .mobile-navbar-action:nth-child(#{$button}) {
+         order: $position;
+      }
+   }
 }
 
 /* @settings

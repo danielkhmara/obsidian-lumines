@@ -1,6 +1,8 @@
 /* SECTION: Sidebar */
 .tree-item-inner {
    margin-left: 2px;
+   text-overflow: ellipsis;
+   margin-right: var(--size-4-6);
 }
 
 body:not(.is-mobile) .workspace-leaf.mod-active .tree-item-self.has-focus {

@@ -401,6 +401,8 @@ ul {
 /* SECTION: Sidebar */
 .tree-item-inner {
   margin-left: 2px;
+  text-overflow: ellipsis;
+  margin-right: var(--size-4-6);
 }
 
 body:not(.is-mobile) .workspace-leaf.mod-active .tree-item-self.has-focus {
@@ -5866,11 +5868,6 @@ input[type=checkbox]:checked::after {
 .nav-file-tag {
   color: var(--color-accent);
   margin-left: -6%;
-  margin-right: var(--size-4-6);
-}
-
-.tree-item-inner {
-  text-overflow: ellipsis;
   margin-right: var(--size-4-6);
 }
 

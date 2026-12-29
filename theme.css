@@ -416,7 +416,11 @@ ul {
   color: var(--text-faint);
 }
 
-.bases-view .bases-td a.internal-link {
+.bases-view .bases-table-container:not(.mod-multiline) .bases-td a.internal-link {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }

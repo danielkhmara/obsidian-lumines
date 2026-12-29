@@ -5933,7 +5933,7 @@ input[type=checkbox]:checked::after {
     --divider-vertical-height: calc(100% - var(--header-height)) !important;
     --status-bar-radius: 0;
     --status-bar-border-width: 0;
-    --status-bar-position: related;
+    --status-bar-position: static;
   }
   body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button {
     margin-left: calc(var(--callout-padding) / 2);

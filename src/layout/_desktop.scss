@@ -2,17 +2,13 @@
 @media (min-width: 200px) and (hover: hover) {
    /* SUBSECTION: Metadata Border */
    .metadata-property,
-   .metadata-property:hover,
-   .metadata-property:focus,
-   .metadata-property:active {
+   .metadata-property:is(:hover, :focus, :active) {
       box-shadow: none;
    }
 
    /* SUBSECTION: Metadata Button */
    .metadata-add-button.text-icon-button,
-   .metadata-add-button.text-icon-button:hover,
-   .metadata-add-button.text-icon-button:focus,
-   .metadata-add-button.text-icon-button:active {
+   .metadata-add-button.text-icon-button:is(:hover, :focus, :active) {
       cursor: pointer;
       background-color: transparent;
    }

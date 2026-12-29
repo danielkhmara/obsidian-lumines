@@ -6250,7 +6250,7 @@ input[type=checkbox]:checked::after {
   display: none;
 }
 
-.hide-icon-mobile-chevrons .mobile-navbar .navbar-action-flair:has(.svg-icon.lucide-chevrons-up-down) {
+.hide-icon-mobile-chevrons .mobile-navbar-action-menu .navbar-action-flair {
   display: none;
 }
 

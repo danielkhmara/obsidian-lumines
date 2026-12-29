@@ -6,7 +6,9 @@ Supported property names for the Metadata Icons feature of the Lumines theme. Th
 
 Add a property to a note and give it one of the names below. The icon appears next to the property right away.
 
-A property whose name is not in the list gets an icon by its type: text, list, number, checkbox, date or date with time.
+Lumines defines 941 property keys. Use the spelling shown here, including underscores. For example, use `cliff_jumping`, `brand_messenger` and `brand_python`. The interface language does not translate property keys.
+
+Other properties use the icon for their type, including text, list, number, checkbox, date and date with time. Obsidian supplies dedicated icons for `aliases` and `tags`. Lumines styles those icons by type.
 
 ## Common Names
 

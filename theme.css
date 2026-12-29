@@ -523,23 +523,23 @@ body .inline-field-value {
 }
 
 /* SECTION: Calendar Plugin */
-.calendar col:first-child {
+#calendar-container .calendar col:first-child {
   width: 2.4em;
 }
 
-#calendar-container .nav.svelte-1vwr9dd {
+#calendar-container .nav {
   padding-right: 0;
 }
 
-#calendar-container .title.svelte-1vwr9dd {
+#calendar-container .nav .title {
   font-size: var(--h3-size);
 }
 
-.is-mobile .title.svelte-1vwr9dd {
+:is(.is-mobile #calendar-container, #calendar-container.is-mobile) .nav .title {
   padding-left: 0.4em;
 }
 
-.reset-button.svelte-1vwr9dd {
+#calendar-container .nav .reset-button {
   display: none;
 }
 

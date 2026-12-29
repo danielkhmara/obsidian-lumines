@@ -140,6 +140,31 @@
   The theme supports the <a href="https://github.com/mgmeyers/obsidian-style-settings">Style Settings</a> plugin. Once it is installed, the theme gets its own section in the plugin settings, where you can choose a font for the vault, recolor folder names, adjust header padding, hide interface buttons and change the order of buttons in the mobile navigation bar. Russian is supported, and all options are listed in the plugin itself.
 </p>
 
+<h2>Plugin support</h2>
+
+<p>
+  Lumines styles embedded and full-page Bases tables and cards, Calendar, and Dataview tables, lists, inline fields and query errors. Single-line Bases cells truncate long links. Enable multiline rows in Bases to wrap them. Dataview tables use a fixed layout for up to three columns and automatic sizing for wider tables.
+</p>
+
+<p>
+  Style Settings provides 24 controls. The search toggle hides the More options button in the search bar. Mobile toolbar positions range from 1 to 6. Assign a different position to each button for a predictable order. Setting titles and descriptions are available in English and Russian. Dropdown labels use the original names.
+</p>
+
+<h2>Development</h2>
+
+<p>With Node.js and npm installed, run these commands from the repository root.</p>
+
+<pre><code>npm ci
+npm run dev</code></pre>
+
+<p>
+  Edit the SCSS modules under <code>src/</code>. The watcher rebuilds <code>theme.css</code> when you save a module or <code>manifest.json</code>. Stop it with Ctrl+C. For a single build, run <code>npm run build</code>. Commit the generated <code>theme.css</code> alongside your SCSS changes.
+</p>
+
+<p>
+  Before a release, run <code>npm run release:info</code> to build the theme and preview the tag and release title from <code>manifest.json</code>. Attach <code>manifest.json</code> and <code>theme.css</code> to the release. The command does not publish anything.
+</p>
+
 <h2>How to Install</h2>
 
 <ol>

@@ -71,6 +71,7 @@ body {
 
    /* SUBSECTION: Borders and Corners */
    --divider-color: var(--background-primary-alt);
+   --lumines-border-width: 1px;
    --radius-s: 4px;
    --radius-m: 8px;
    --radius-l: 12px;
@@ -83,7 +84,7 @@ body {
    /* SUBSECTION: Controls */
    --components-background: var(--color-base-20);
    --components-background-hover: var(--color-base-25);
-   --background-modifier-border: var(--components-background);
+   --background-modifier-border: var(--divider-color);
    --background-modifier-border-hover: transparent;
    --background-modifier-border-focus: transparent;
    --background-modifier-active-hover: transparent;
@@ -95,7 +96,7 @@ body {
    /* SUBSECTION: Dialogs and Search */
    --modal-radius: var(--radius-m);
    --modal-border-color: var(--divider-color);
-   --prompt-border-color: var(--background-primary-alt);
+   --prompt-border-color: var(--divider-color);
    --search-result-background: var(--background-secondary);
 
    /* SUBSECTION: Popover */
@@ -149,7 +150,7 @@ body {
    --header-padding-top: 0.3em;
 
    /* SUBSECTION: Markdown Typography */
-   --hr-color: var(--background-primary-alt);
+   --hr-color: var(--divider-color);
    --tag-color: var(--color-accent);
    --bold-color: var(--color-accent);
    --italic-color: var(--color-accent);
@@ -195,7 +196,7 @@ body {
 
    /* SUBSECTION: Callout */
    --callout-padding: 24px;
-   --callout-border-width: 1px;
+   --callout-border-width: var(--lumines-border-width);
    --embed-block-shadow-hover: none;
    --callout-radius: var(--radius-m);
    --callout-background-color-opacity: 0.1;
@@ -216,8 +217,8 @@ body {
    --code-operator: var(--color-base-80);
    --code-background: var(--background-secondary);
    --code-punctuation: var(--color-base-70);
-   --code-border-color: var(--background-primary-alt);
-   --code-border-width: 1px;
+   --code-border-color: var(--divider-color);
+   --code-border-width: var(--lumines-border-width);
 
    --code-tag: rgb(224, 108, 117);
    --code-value: rgb(198, 120, 221);

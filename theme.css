@@ -4527,6 +4527,34 @@ body .dataview.result-group {
   margin-inline-start: 0;
 }
 
+.callout-content > ul > li:not(.task-list-item) {
+  position: relative;
+  padding-inline-start: 1.1em;
+}
+
+.callout-content > ul > li:not(.task-list-item)::marker {
+  content: "";
+}
+
+.callout-content > ul > li:not(.task-list-item) > .list-bullet {
+  position: absolute;
+  inset-inline-start: 0;
+  margin-inline-start: 0;
+  width: 0.4em;
+}
+
+.callout-content > ul:not(.has-list-bullet) > li:not(.task-list-item)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(var(--list-spacing) + 0.5lh - 0.2em);
+  box-sizing: border-box;
+  width: 0.4em;
+  height: 0.4em;
+  border: var(--lumines-border-width) solid var(--list-marker-color);
+  border-radius: 50%;
+}
+
 /* SECTION: Callout Icons */
 .callout[data-callout=note] .callout-icon > svg,
 .callout[data-callout=abstract] .callout-icon > svg,

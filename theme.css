@@ -395,8 +395,33 @@ video {
 }
 
 /* SECTION: Lists Layout */
-ul {
+ul,
+.markdown-rendered ul:not(.has-list-bullet),
+.cm-html-embed ul:not(.has-list-bullet) {
   list-style-type: circle;
+}
+
+.list-bullet::after {
+  box-sizing: border-box;
+  width: 0.4em;
+  height: 0.4em;
+  border: var(--lumines-border-width) solid currentColor;
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+:is(.list-collapse-indicator, .cm-fold-indicator):hover ~ .list-bullet::after,
+:is(.list-collapse-indicator, .cm-fold-indicator):hover ~ .cm-formatting-list .list-bullet::after {
+  color: var(--list-marker-color-hover);
+  background-color: transparent;
+}
+
+li.is-collapsed .list-bullet::after,
+.is-collapsed ~ .cm-formatting-list .list-bullet::after,
+:is(li.is-collapsed :is(.list-collapse-indicator, .cm-fold-indicator), :is(.list-collapse-indicator, .cm-fold-indicator).is-collapsed):hover ~ .list-bullet::after,
+:is(li.is-collapsed :is(.list-collapse-indicator, .cm-fold-indicator), :is(.list-collapse-indicator, .cm-fold-indicator).is-collapsed):hover ~ .cm-formatting-list .list-bullet::after {
+  color: var(--list-marker-color-collapsed);
+  background-color: transparent;
 }
 
 /* SECTION: Tables */
@@ -568,9 +593,9 @@ body .dataview.inline-field-value {
   text-overflow: ellipsis;
 }
 
-ul.dataview-ul {
-  list-style: none;
-  padding-inline-start: 0;
+ul.dataview-ul:not(.has-list-bullet) {
+  list-style-type: circle;
+  padding-inline-start: var(--list-indent);
 }
 
 .dataview.list-view-ul {

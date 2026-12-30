@@ -7,9 +7,9 @@
    text-overflow: ellipsis;
 }
 
-ul.dataview-ul {
-   list-style: none;
-   padding-inline-start: 0;
+ul.dataview-ul:not(.has-list-bullet) {
+   list-style-type: circle;
+   padding-inline-start: var(--list-indent);
 }
 
 .dataview.list-view-ul {

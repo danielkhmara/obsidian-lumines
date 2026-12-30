@@ -9,6 +9,7 @@ input[type="checkbox"]:checked:hover {
 
 input[type="checkbox"]:checked::after {
    /* SUBSECTION: Native Checkbox Icons */
+   --checkbox-icon-hover: var(--primary-accent-hover);
    --checkbox-icon-color: hsl(var(--checkbox-icon-color-h), var(--checkbox-icon-color-s), var(--checkbox-icon-color-l));
    --checkbox-icon-mask: #{asset("checkboxes/checked.svg")};
 
@@ -23,14 +24,11 @@ input[type="checkbox"]:checked::after {
 }
 
 input[type="checkbox"]:checked:hover::after {
-   background-color: hsl(
-      calc(var(--checkbox-icon-color-h) - 3),
-      calc(var(--checkbox-icon-color-s) * 1.02),
-      calc(var(--checkbox-icon-color-l) * 1.15)
-   );
+   background-color: var(--checkbox-icon-hover);
 }
 
 @mixin checkbox-color($color) {
+   --checkbox-icon-hover: var(--primary-#{$color}-hover);
    --checkbox-icon-color-h: var(--#{$color}-h);
    --checkbox-icon-color-s: var(--#{$color}-s);
    --checkbox-icon-color-l: var(--#{$color}-l);

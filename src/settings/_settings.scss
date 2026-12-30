@@ -82,6 +82,17 @@ settings:
             label: None
             value: folder-titles-none
    -
+      id: lumines-hover-intensity
+      type: variable-number-slider
+      title: Hover intensity (%)
+      title.ru: Интенсивность наведения (%)
+      description: Lighten colors in dark mode and darken them in light mode for folders, tags, links and checkboxes.
+      description.ru: При наведении цвета папок, тегов, ссылок и чекбоксов становятся светлее в тёмной теме и темнее в светлой.
+      default: 15
+      min: 0
+      max: 30
+      step: 1
+   -
       id: header-padding-top
       type: variable-number
       title: Top padding for headings

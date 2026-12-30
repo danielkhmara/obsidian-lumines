@@ -103,8 +103,80 @@ Excalidraw Font (https://plus.excalidraw.com/excalifont) | SIL Open Font License
   --color-base-100: hsl(0, 0%, 11%);
 }
 
+body.theme-light {
+  --lumines-hover-lightness: calc(1 - var(--lumines-hover-intensity) / 100);
+}
+
 /* SECTION: Global Variables */
 body {
+  --lumines-hover-intensity: 15;
+  --lumines-hover-lightness: calc(1 + var(--lumines-hover-intensity) / 100);
+  --primary-red-hover: hsl(
+     var(--red-h),
+     var(--red-s),
+     calc(var(--red-l) * var(--lumines-hover-lightness))
+  );
+  --primary-orange-hover: hsl(
+     var(--orange-h),
+     var(--orange-s),
+     calc(var(--orange-l) * var(--lumines-hover-lightness))
+  );
+  --primary-yellow-hover: hsl(
+     var(--yellow-h),
+     var(--yellow-s),
+     calc(var(--yellow-l) * var(--lumines-hover-lightness))
+  );
+  --primary-lime-hover: hsl(
+     var(--lime-h),
+     var(--lime-s),
+     calc(var(--lime-l) * var(--lumines-hover-lightness))
+  );
+  --primary-green-hover: hsl(
+     var(--green-h),
+     var(--green-s),
+     calc(var(--green-l) * var(--lumines-hover-lightness))
+  );
+  --primary-cyan-hover: hsl(
+     var(--cyan-h),
+     var(--cyan-s),
+     calc(var(--cyan-l) * var(--lumines-hover-lightness))
+  );
+  --primary-sky-hover: hsl(
+     var(--sky-h),
+     var(--sky-s),
+     calc(var(--sky-l) * var(--lumines-hover-lightness))
+  );
+  --primary-blue-hover: hsl(
+     var(--blue-h),
+     var(--blue-s),
+     calc(var(--blue-l) * var(--lumines-hover-lightness))
+  );
+  --primary-indigo-hover: hsl(
+     var(--indigo-h),
+     var(--indigo-s),
+     calc(var(--indigo-l) * var(--lumines-hover-lightness))
+  );
+  --primary-violet-hover: hsl(
+     var(--violet-h),
+     var(--violet-s),
+     calc(var(--violet-l) * var(--lumines-hover-lightness))
+  );
+  --primary-pink-hover: hsl(
+     var(--pink-h),
+     var(--pink-s),
+     calc(var(--pink-l) * var(--lumines-hover-lightness))
+  );
+  --primary-gray-hover: hsl(
+     var(--gray-h),
+     var(--gray-s),
+     calc(var(--gray-l) * var(--lumines-hover-lightness))
+  );
+  --primary-accent-hover: hsl(
+     var(--accent-h),
+     var(--accent-s),
+     calc(var(--accent-l) * var(--lumines-hover-lightness))
+  );
+
   /* SUBSECTION: Accent and Color Palette HSL */
   --accent-h: 259.1;
   --accent-s: 89.9%;
@@ -253,15 +325,18 @@ body {
   /* SUBSECTION: Markdown Typography */
   --hr-color: var(--divider-color);
   --tag-color: var(--color-accent);
+  --tag-color-hover: var(--primary-accent-hover);
   --bold-color: var(--color-accent);
   --italic-color: var(--color-accent);
   --blockquote-border-color: var(--color-accent);
 
   /* SUBSECTION: Links */
   --link-color: var(--color-accent);
+  --link-color-hover: var(--primary-accent-hover);
   --link-decoration: none;
   --link-decoration-hover: none;
   --link-external-color: var(--color-accent);
+  --link-external-color-hover: var(--primary-accent-hover);
   --link-external-decoration: none;
   --link-external-decoration-hover: none;
 
@@ -309,9 +384,9 @@ body {
   /* SUBSECTION: Checkbox */
   --checkbox-radius: 35%;
   --checkbox-color: var(--interactive-accent);
-  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-color-hover: var(--primary-accent-hover);
   --checkbox-border-color: var(--checklist-done-color);
-  --checkbox-border-color-hover: var(--color-accent);
+  --checkbox-border-color-hover: var(--primary-accent-hover);
   --checklist-done-decoration: none;
   --checklist-done-color: var(--text-faint);
 
@@ -5466,6 +5541,7 @@ input[type="checkbox"]:checked:hover {
 
 input[type="checkbox"]:checked::after {
   /* SUBSECTION: Native Checkbox Icons */
+  --checkbox-icon-hover: var(--primary-accent-hover);
   --checkbox-icon-color: hsl(var(--checkbox-icon-color-h), var(--checkbox-icon-color-s), var(--checkbox-icon-color-l));
   --checkbox-icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22currentColor%22%20class=%22icon%20icon-tabler%20icons-tabler-filled%20icon-tabler-square-rounded-check%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M12%202c-.218%200%20-.432%20.002%20-.642%20.005l-.616%20.017l-.299%20.013l-.579%20.034l-.553%20.046c-4.785%20.464%20-6.732%202.411%20-7.196%207.196l-.046%20.553l-.034%20.579c-.005%20.098%20-.01%20.198%20-.013%20.299l-.017%20.616l-.004%20.318l-.001%20.324c0%20.218%20.002%20.432%20.005%20.642l.017%20.616l.013%20.299l.034%20.579l.046%20.553c.464%204.785%202.411%206.732%207.196%207.196l.553%20.046l.579%20.034c.098%20.005%20.198%20.01%20.299%20.013l.616%20.017l.642%20.005l.642%20-.005l.616%20-.017l.299%20-.013l.579%20-.034l.553%20-.046c4.785%20-.464%206.732%20-2.411%207.196%20-7.196l.046%20-.553l.034%20-.579c.005%20-.098%20.01%20-.198%20.013%20-.299l.017%20-.616l.005%20-.642l-.005%20-.642l-.017%20-.616l-.013%20-.299l-.034%20-.579l-.046%20-.553c-.464%20-4.785%20-2.411%20-6.732%20-7.196%20-7.196l-.553%20-.046l-.579%20-.034a28.058%2028.058%200%200%200%20-.299%20-.013l-.616%20-.017l-.318%20-.004l-.324%20-.001zm2.293%207.293a1%201%200%200%201%201.497%201.32l-.083%20.094l-4%204a1%201%200%200%201%20-1.32%20.083l-.094%20-.083l-2%20-2a1%201%200%200%201%201.32%20-1.497l.094%20.083l1.293%201.292l3.293%20-3.292z%22%20fill=%22currentColor%22%20/%3E%3C/svg%3E");
   --checkbox-icon-color-h: var(--accent-h);
@@ -5479,13 +5555,14 @@ input[type="checkbox"]:checked::after {
 }
 
 input[type="checkbox"]:checked:hover::after {
-  background-color: hsl(calc(var(--checkbox-icon-color-h) - 3), calc(var(--checkbox-icon-color-s) * 1.02), calc(var(--checkbox-icon-color-l) * 1.15));
+  background-color: var(--checkbox-icon-hover);
 }
 
 /* SUBSECTION: Custom Checkbox Icons */
 [data-task="0"] > input[type="checkbox"]:checked::after,
 [data-task="0"] > p > input[type="checkbox"]:checked::after,
 input[data-task="0"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5495,6 +5572,7 @@ input[data-task="0"][type="checkbox"]:checked::after {
 [data-task="1"] > input[type="checkbox"]:checked::after,
 [data-task="1"] > p > input[type="checkbox"]:checked::after,
 input[data-task="1"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5504,6 +5582,7 @@ input[data-task="1"][type="checkbox"]:checked::after {
 [data-task="2"] > input[type="checkbox"]:checked::after,
 [data-task="2"] > p > input[type="checkbox"]:checked::after,
 input[data-task="2"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5513,6 +5592,7 @@ input[data-task="2"][type="checkbox"]:checked::after {
 [data-task="3"] > input[type="checkbox"]:checked::after,
 [data-task="3"] > p > input[type="checkbox"]:checked::after,
 input[data-task="3"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5522,6 +5602,7 @@ input[data-task="3"][type="checkbox"]:checked::after {
 [data-task="4"] > input[type="checkbox"]:checked::after,
 [data-task="4"] > p > input[type="checkbox"]:checked::after,
 input[data-task="4"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5531,6 +5612,7 @@ input[data-task="4"][type="checkbox"]:checked::after {
 [data-task="5"] > input[type="checkbox"]:checked::after,
 [data-task="5"] > p > input[type="checkbox"]:checked::after,
 input[data-task="5"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5540,6 +5622,7 @@ input[data-task="5"][type="checkbox"]:checked::after {
 [data-task="6"] > input[type="checkbox"]:checked::after,
 [data-task="6"] > p > input[type="checkbox"]:checked::after,
 input[data-task="6"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5549,6 +5632,7 @@ input[data-task="6"][type="checkbox"]:checked::after {
 [data-task="7"] > input[type="checkbox"]:checked::after,
 [data-task="7"] > p > input[type="checkbox"]:checked::after,
 input[data-task="7"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5558,6 +5642,7 @@ input[data-task="7"][type="checkbox"]:checked::after {
 [data-task="8"] > input[type="checkbox"]:checked::after,
 [data-task="8"] > p > input[type="checkbox"]:checked::after,
 input[data-task="8"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5567,6 +5652,7 @@ input[data-task="8"][type="checkbox"]:checked::after {
 [data-task="9"] > input[type="checkbox"]:checked::after,
 [data-task="9"] > p > input[type="checkbox"]:checked::after,
 input[data-task="9"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5576,6 +5662,7 @@ input[data-task="9"][type="checkbox"]:checked::after {
 [data-task="+"] > input[type="checkbox"]:checked::after,
 [data-task="+"] > p > input[type="checkbox"]:checked::after,
 input[data-task="+"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-green-hover);
   --checkbox-icon-color-h: var(--green-h);
   --checkbox-icon-color-s: var(--green-s);
   --checkbox-icon-color-l: var(--green-l);
@@ -5585,6 +5672,7 @@ input[data-task="+"][type="checkbox"]:checked::after {
 [data-task="-"] > input[type="checkbox"]:checked::after,
 [data-task="-"] > p > input[type="checkbox"]:checked::after,
 input[data-task="-"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-red-hover);
   --checkbox-icon-color-h: var(--red-h);
   --checkbox-icon-color-s: var(--red-s);
   --checkbox-icon-color-l: var(--red-l);
@@ -5594,6 +5682,7 @@ input[data-task="-"][type="checkbox"]:checked::after {
 [data-task="!"] > input[type="checkbox"]:checked::after,
 [data-task="!"] > p > input[type="checkbox"]:checked::after,
 input[data-task="!"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-orange-hover);
   --checkbox-icon-color-h: var(--orange-h);
   --checkbox-icon-color-s: var(--orange-s);
   --checkbox-icon-color-l: var(--orange-l);
@@ -5603,6 +5692,7 @@ input[data-task="!"][type="checkbox"]:checked::after {
 [data-task="?"] > input[type="checkbox"]:checked::after,
 [data-task="?"] > p > input[type="checkbox"]:checked::after,
 input[data-task="?"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-orange-hover);
   --checkbox-icon-color-h: var(--orange-h);
   --checkbox-icon-color-s: var(--orange-s);
   --checkbox-icon-color-l: var(--orange-l);
@@ -5612,6 +5702,7 @@ input[data-task="?"][type="checkbox"]:checked::after {
 [data-task="i"] > input[type="checkbox"]:checked::after,
 [data-task="i"] > p > input[type="checkbox"]:checked::after,
 input[data-task="i"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-blue-hover);
   --checkbox-icon-color-h: var(--blue-h);
   --checkbox-icon-color-s: var(--blue-s);
   --checkbox-icon-color-l: var(--blue-l);
@@ -5621,6 +5712,7 @@ input[data-task="i"][type="checkbox"]:checked::after {
 [data-task="u"] > input[type="checkbox"]:checked::after,
 [data-task="u"] > p > input[type="checkbox"]:checked::after,
 input[data-task="u"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-sky-hover);
   --checkbox-icon-color-h: var(--sky-h);
   --checkbox-icon-color-s: var(--sky-s);
   --checkbox-icon-color-l: var(--sky-l);
@@ -5630,6 +5722,7 @@ input[data-task="u"][type="checkbox"]:checked::after {
 [data-task="*"] > input[type="checkbox"]:checked::after,
 [data-task="*"] > p > input[type="checkbox"]:checked::after,
 input[data-task="*"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-yellow-hover);
   --checkbox-icon-color-h: var(--yellow-h);
   --checkbox-icon-color-s: var(--yellow-s);
   --checkbox-icon-color-l: var(--yellow-l);
@@ -5639,6 +5732,7 @@ input[data-task="*"][type="checkbox"]:checked::after {
 [data-task="h"] > input[type="checkbox"]:checked::after,
 [data-task="h"] > p > input[type="checkbox"]:checked::after,
 input[data-task="h"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-pink-hover);
   --checkbox-icon-color-h: var(--pink-h);
   --checkbox-icon-color-s: var(--pink-s);
   --checkbox-icon-color-l: var(--pink-l);
@@ -5648,6 +5742,7 @@ input[data-task="h"][type="checkbox"]:checked::after {
 [data-task="B"] > input[type="checkbox"]:checked::after,
 [data-task="B"] > p > input[type="checkbox"]:checked::after,
 input[data-task="B"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-orange-hover);
   --checkbox-icon-color-h: var(--orange-h);
   --checkbox-icon-color-s: var(--orange-s);
   --checkbox-icon-color-l: var(--orange-l);
@@ -5657,6 +5752,7 @@ input[data-task="B"][type="checkbox"]:checked::after {
 [data-task="b"] > input[type="checkbox"]:checked::after,
 [data-task="b"] > p > input[type="checkbox"]:checked::after,
 input[data-task="b"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-yellow-hover);
   --checkbox-icon-color-h: var(--yellow-h);
   --checkbox-icon-color-s: var(--yellow-s);
   --checkbox-icon-color-l: var(--yellow-l);
@@ -5666,6 +5762,7 @@ input[data-task="b"][type="checkbox"]:checked::after {
 [data-task="U"] > input[type="checkbox"]:checked::after,
 [data-task="U"] > p > input[type="checkbox"]:checked::after,
 input[data-task="U"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5675,6 +5772,7 @@ input[data-task="U"][type="checkbox"]:checked::after {
 [data-task="R"] > input[type="checkbox"]:checked::after,
 [data-task="R"] > p > input[type="checkbox"]:checked::after,
 input[data-task="R"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5684,6 +5782,7 @@ input[data-task="R"][type="checkbox"]:checked::after {
 [data-task="D"] > input[type="checkbox"]:checked::after,
 [data-task="D"] > p > input[type="checkbox"]:checked::after,
 input[data-task="D"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5693,6 +5792,7 @@ input[data-task="D"][type="checkbox"]:checked::after {
 [data-task="L"] > input[type="checkbox"]:checked::after,
 [data-task="L"] > p > input[type="checkbox"]:checked::after,
 input[data-task="L"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5702,6 +5802,7 @@ input[data-task="L"][type="checkbox"]:checked::after {
 [data-task="l"] > input[type="checkbox"]:checked::after,
 [data-task="l"] > p > input[type="checkbox"]:checked::after,
 input[data-task="l"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5711,6 +5812,7 @@ input[data-task="l"][type="checkbox"]:checked::after {
 [data-task="d"] > input[type="checkbox"]:checked::after,
 [data-task="d"] > p > input[type="checkbox"]:checked::after,
 input[data-task="d"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-violet-hover);
   --checkbox-icon-color-h: var(--violet-h);
   --checkbox-icon-color-s: var(--violet-s);
   --checkbox-icon-color-l: var(--violet-l);
@@ -5720,6 +5822,7 @@ input[data-task="d"][type="checkbox"]:checked::after {
 [data-task="f"] > input[type="checkbox"]:checked::after,
 [data-task="f"] > p > input[type="checkbox"]:checked::after,
 input[data-task="f"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-orange-hover);
   --checkbox-icon-color-h: var(--orange-h);
   --checkbox-icon-color-s: var(--orange-s);
   --checkbox-icon-color-l: var(--orange-l);
@@ -5729,6 +5832,7 @@ input[data-task="f"][type="checkbox"]:checked::after {
 [data-task="k"] > input[type="checkbox"]:checked::after,
 [data-task="k"] > p > input[type="checkbox"]:checked::after,
 input[data-task="k"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-orange-hover);
   --checkbox-icon-color-h: var(--orange-h);
   --checkbox-icon-color-s: var(--orange-s);
   --checkbox-icon-color-l: var(--orange-l);
@@ -5738,6 +5842,7 @@ input[data-task="k"][type="checkbox"]:checked::after {
 [data-task="p"] > input[type="checkbox"]:checked::after,
 [data-task="p"] > p > input[type="checkbox"]:checked::after,
 input[data-task="p"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-accent-hover);
   --checkbox-icon-color-h: var(--accent-h);
   --checkbox-icon-color-s: var(--accent-s);
   --checkbox-icon-color-l: var(--accent-l);
@@ -5747,6 +5852,7 @@ input[data-task="p"][type="checkbox"]:checked::after {
 [data-task="P"] > input[type="checkbox"]:checked::after,
 [data-task="P"] > p > input[type="checkbox"]:checked::after,
 input[data-task="P"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-red-hover);
   --checkbox-icon-color-h: var(--red-h);
   --checkbox-icon-color-s: var(--red-s);
   --checkbox-icon-color-l: var(--red-l);
@@ -5756,6 +5862,7 @@ input[data-task="P"][type="checkbox"]:checked::after {
 [data-task="q"] > input[type="checkbox"]:checked::after,
 [data-task="q"] > p > input[type="checkbox"]:checked::after,
 input[data-task="q"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-gray-hover);
   --checkbox-icon-color-h: var(--gray-h);
   --checkbox-icon-color-s: var(--gray-s);
   --checkbox-icon-color-l: var(--gray-l);
@@ -5765,6 +5872,7 @@ input[data-task="q"][type="checkbox"]:checked::after {
 [data-task="F"] > input[type="checkbox"]:checked::after,
 [data-task="F"] > p > input[type="checkbox"]:checked::after,
 input[data-task="F"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-red-hover);
   --checkbox-icon-color-h: var(--red-h);
   --checkbox-icon-color-s: var(--red-s);
   --checkbox-icon-color-l: var(--red-l);
@@ -5774,6 +5882,7 @@ input[data-task="F"][type="checkbox"]:checked::after {
 [data-task="A"] > input[type="checkbox"]:checked::after,
 [data-task="A"] > p > input[type="checkbox"]:checked::after,
 input[data-task="A"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-sky-hover);
   --checkbox-icon-color-h: var(--sky-h);
   --checkbox-icon-color-s: var(--sky-s);
   --checkbox-icon-color-l: var(--sky-l);
@@ -5783,6 +5892,7 @@ input[data-task="A"][type="checkbox"]:checked::after {
 [data-task="I"] > input[type="checkbox"]:checked::after,
 [data-task="I"] > p > input[type="checkbox"]:checked::after,
 input[data-task="I"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-orange-hover);
   --checkbox-icon-color-h: var(--orange-h);
   --checkbox-icon-color-s: var(--orange-s);
   --checkbox-icon-color-l: var(--orange-l);
@@ -5792,6 +5902,7 @@ input[data-task="I"][type="checkbox"]:checked::after {
 [data-task="c"] > input[type="checkbox"]:checked::after,
 [data-task="c"] > p > input[type="checkbox"]:checked::after,
 input[data-task="c"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-pink-hover);
   --checkbox-icon-color-h: var(--pink-h);
   --checkbox-icon-color-s: var(--pink-s);
   --checkbox-icon-color-l: var(--pink-l);
@@ -5801,6 +5912,7 @@ input[data-task="c"][type="checkbox"]:checked::after {
 [data-task="C"] > input[type="checkbox"]:checked::after,
 [data-task="C"] > p > input[type="checkbox"]:checked::after,
 input[data-task="C"][type="checkbox"]:checked::after {
+  --checkbox-icon-hover: var(--primary-cyan-hover);
   --checkbox-icon-color-h: var(--cyan-h);
   --checkbox-icon-color-s: var(--cyan-s);
   --checkbox-icon-color-l: var(--cyan-l);
@@ -6433,58 +6545,86 @@ body:not(.is-mobile) .workspace-split.mod-root .workspace-split.mod-horizontal >
 /* SUBSECTION: Navigation Folder Colors */
 .nav-folder .nav-folder-title,
 .folder-titles-accent .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-accent-hover);
+
   color: var(--color-accent);
 }
 
 .folder-titles-red .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-red-hover);
+
   color: hsl(var(--primary-red));
 }
 
 .folder-titles-orange .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-orange-hover);
+
   color: hsl(var(--primary-orange));
 }
 
 .folder-titles-yellow .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-yellow-hover);
+
   color: hsl(var(--primary-yellow));
 }
 
 .folder-titles-lime .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-lime-hover);
+
   color: hsl(var(--primary-lime));
 }
 
 .folder-titles-green .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-green-hover);
+
   color: hsl(var(--primary-green));
 }
 
 .folder-titles-cyan .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-cyan-hover);
+
   color: hsl(var(--primary-cyan));
 }
 
 .folder-titles-sky .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-sky-hover);
+
   color: hsl(var(--primary-sky));
 }
 
 .folder-titles-blue .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-blue-hover);
+
   color: hsl(var(--primary-blue));
 }
 
 .folder-titles-indigo .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-indigo-hover);
+
   color: hsl(var(--primary-indigo));
 }
 
 .folder-titles-violet .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-violet-hover);
+
   color: hsl(var(--primary-violet));
 }
 
 .folder-titles-pink .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-pink-hover);
+
   color: hsl(var(--primary-pink));
 }
 
 .folder-titles-gray .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--primary-gray-hover);
+
   color: hsl(var(--primary-gray));
 }
 
 .folder-titles-none .nav-folder .nav-folder-title {
+  --nav-item-color-hover: var(--nav-item-color-active);
+
   color: var(--nav-item-color-active);
 }
 
@@ -6787,6 +6927,17 @@ settings:
          -
             label: None
             value: folder-titles-none
+   -
+      id: lumines-hover-intensity
+      type: variable-number-slider
+      title: Hover intensity (%)
+      title.ru: Интенсивность наведения (%)
+      description: Lighten colors in dark mode and darken them in light mode for folders, tags, links and checkboxes.
+      description.ru: При наведении цвета папок, тегов, ссылок и чекбоксов становятся светлее в тёмной теме и темнее в светлой.
+      default: 15
+      min: 0
+      max: 30
+      step: 1
    -
       id: header-padding-top
       type: variable-number

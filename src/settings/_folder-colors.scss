@@ -3,15 +3,21 @@
 /* SUBSECTION: Navigation Folder Colors */
 .nav-folder .nav-folder-title,
 .folder-titles-accent .nav-folder .nav-folder-title {
+   --nav-item-color-hover: var(--primary-accent-hover);
+
    color: var(--color-accent);
 }
 
 @each $color in palette.$colors {
    .folder-titles-#{$color} .nav-folder .nav-folder-title {
+      --nav-item-color-hover: var(--primary-#{$color}-hover);
+
       color: hsl(var(--primary-#{$color}));
    }
 }
 
 .folder-titles-none .nav-folder .nav-folder-title {
+   --nav-item-color-hover: var(--nav-item-color-active);
+
    color: var(--nav-item-color-active);
 }

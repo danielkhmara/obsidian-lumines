@@ -58,6 +58,63 @@ try {
   await page.locator('.nav-file-title').focus();
   assert.equal(await style('.nav-file-title', 'outlineStyle'), 'solid');
   assert.ok(await page.locator('.search-empty-state').isVisible());
+  // Reproduce Obsidian's shared hover rule for file and folder rows.
+  await page.setContent(`<body class="theme-dark" style="--color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l))">
+    <input id="task" type="checkbox" checked><span id="tag" style="color:var(--tag-color-hover)">Tag</span>
+    <div class="nav-folder">
+      <div class="tree-item-self is-clickable nav-folder-title">Folder</div>
+      <div class="tree-item-self is-clickable nav-file-title">File</div>
+    </div></body>`);
+  await page.addStyleTag({ content: 'body:not(.is-grabbing) .tree-item-self.is-clickable:hover { color: var(--nav-item-color-hover); }' });
+  await page.addStyleTag({ path: 'theme.css' });
+  const folder = '.nav-folder-title';
+  await page.locator('.nav-file-title').hover();
+  const colors = ['accent', 'red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'pink', 'gray'];
+  for (const theme of ['theme-dark', 'theme-light']) {
+    await page.evaluate(name => { document.body.className = name; }, theme);
+    await page.locator('.nav-file-title').hover();
+    const expectedFile = await style('.nav-file-title', 'color');
+    for (const preset of [...colors, 'none']) {
+      await page.evaluate(name => { document.body.className = name; }, theme + ' folder-titles-' + preset);
+      assert.equal(await style('.nav-file-title', 'color'), expectedFile);
+      const normal = await style(folder, 'color');
+      await page.locator(folder).hover();
+      const hovered = await style(folder, 'color');
+      if (preset === 'none') {
+        assert.equal(hovered, normal);
+      } else {
+        if (preset === 'accent') {
+          for (const intensity of [0, 30, 15]) {
+            await page.evaluate(value => document.body.style.setProperty('--lumines-hover-intensity', value), intensity);
+            const adjusted = await style(folder, 'color');
+            if (intensity === 0) assert.equal(adjusted, normal);
+            if (intensity === 15) assert.equal(adjusted, hovered);
+            if (intensity === 30) assert.notEqual(adjusted, hovered);
+            assert.equal(adjusted, await style('#tag', 'color'));
+            for (const prop of ['--link-color-hover', '--link-external-color-hover', '--checkbox-color-hover']) {
+              assert.equal(await style('body', prop), await style('body', '--tag-color-hover'));
+            }
+          }
+          await page.evaluate(() => document.body.style.removeProperty('--lumines-hover-intensity'));
+        }
+        const channels = hovered.match(/\d+/g).map(Number);
+        const base = normal.match(/\d+/g).map(Number);
+        assert.ok(channels.every((value, i) => theme === 'theme-dark' ? value >= base[i] : value <= base[i]) && hovered !== normal, theme + ' ' + preset);
+        assert.notEqual(hovered, 'rgb(255, 255, 255)');
+        if (preset === 'accent' || preset === 'indigo') {
+          assert.equal(hovered, await style('#tag', 'color'));
+        }
+        if (preset === 'accent' || preset === 'red') {
+          await page.locator('#task').evaluate((el, key) => { el.dataset.task = key; }, preset === 'red' ? '-' : 'x');
+          await page.locator('#task').hover();
+          assert.equal(await style('#task', 'backgroundColor', '::after'), hovered);
+        }
+      }
+      await page.locator('.nav-file-title').hover();
+      assert.equal(await style(folder, 'color'), normal);
+    }
+  }
+
   // Match Obsidian's title row gap and keep the icon aligned with the content.
   await page.setContent('<div class="callout" style="--size-4-2:8px;font-size:20px"><div class="callout-title"></div></div>');
   await page.addStyleTag({ content: '.callout-title { display: flex; gap: var(--size-4-2); }' });

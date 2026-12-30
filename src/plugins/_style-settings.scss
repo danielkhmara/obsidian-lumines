@@ -117,22 +117,22 @@
 
 /* @settings
 
-name: Lumines Theme Obsidian
+name: Lumines Theme for Obsidian
 id: lumines-theme-obsidian
 settings:
    -
       type: heading
       level: 1
       title: General theme settings
-      title.ru: Главные настройки в теме
+      title.ru: Основные настройки темы
       collapsed: true
    -
       id: obsidian-fonts
       type: class-select
-      title: Vault primary font
+      title: Primary vault font
       title.ru: Основной шрифт хранилища
       description: Select a font for the vault.
-      description.ru: Определите шрифт для хранилища.
+      description.ru: Выберите шрифт для хранилища.
       default: none
       options:
          -
@@ -150,10 +150,10 @@ settings:
    -
       id: folder-titles-color
       type: class-select
-      title: Folder names color
-      title.ru: Цвета для названий папок
+      title: Folder name color
+      title.ru: Цвет названий папок
       description: Set "None" to turn this off.
-      description.ru: Выберите "None" для отключения.
+      description.ru: Чтобы отключить настройку, выберите «None».
       default: folder-titles-accent
       options:
          -
@@ -201,23 +201,23 @@ settings:
    -
       id: header-padding-top
       type: variable-number
-      title: Header padding top
-      title.ru: Верхний отступ заголовка
+      title: Top padding for headings
+      title.ru: Верхний отступ заголовков
       description: Enter the value in em units.
-      description.ru: Задайте значение в em единицах.
+      description.ru: Задайте значение в единицах em.
       default: 0.3
       format: em
    -
       type: heading
       level: 1
-      title: UI elements visibility
-      title.ru: Видимость всех элементов
+      title: Visibility of UI elements
+      title.ru: Видимость элементов интерфейса
       collapsed: true
    -
       type: heading
       level: 2
-      title: Various devices
-      title.ru: Всевозможные устройства
+      title: All devices
+      title.ru: Все устройства
       collapsed: true
    -
       type: heading
@@ -230,42 +230,42 @@ settings:
       type: class-toggle
       title: '"New note" button'
       title.ru: Кнопка «Новый файл»
-      description: Hide "New note" button.
+      description: Hide the "New note" button.
       description.ru: Скрыть кнопку «Новый файл».
    -
       id: hide-button-new-folder
       type: class-toggle
       title: '"New folder" button'
       title.ru: Кнопка «Новая папка»
-      description: Hide "New folder" button.
+      description: Hide the "New folder" button.
       description.ru: Скрыть кнопку «Новая папка».
    -
       id: hide-button-sort-order
       type: class-toggle
       title: '"Sort order" button'
       title.ru: Кнопка «Отсортировать»
-      description: Hide "Sort order" button.
+      description: Hide the "Sort order" button.
       description.ru: Скрыть кнопку «Отсортировать».
    -
       id: hide-button-auto-reveal
       type: class-toggle
       title: '"Auto-reveal" button'
-      title.ru: Кнопка «Автораскрыть»
-      description: Hide "Auto-reveal" button.
-      description.ru: Скрыть кнопку «Автораскрыть».
+      title.ru: Кнопка «Автоматическое раскрытие»
+      description: Hide the "Auto-reveal" button.
+      description.ru: Скрыть кнопку «Автоматическое раскрытие».
    -
       id: hide-button-collapse-all
       type: class-toggle
       title: '"Collapse all" button'
-      title.ru: Кнопка «Свернуть все»
-      description: Hide "Collapse all" button.
-      description.ru: Скрыть кнопку «Свернуть все».
+      title.ru: Кнопка «Свернуть всё»
+      description: Hide the "Collapse all" button.
+      description.ru: Скрыть кнопку «Свернуть всё».
    -
       id: hide-button-reading-mode
       type: class-toggle
       title: '"Reading mode" button'
       title.ru: Кнопка «Режим чтения»
-      description: Hide "Reading mode" button.
+      description: Hide the "Reading mode" button.
       description.ru: Скрыть кнопку «Режим чтения».
    -
       id: hide-button-search-settings
@@ -291,7 +291,7 @@ settings:
       type: class-toggle
       title: '"Mobile chevrons" icon'
       title.ru: Иконка «Мобильные стрелки»
-      description: Hide "Mobile chevrons" icon.
+      description: Hide the "Mobile chevrons" icon.
       description.ru: Скрыть иконку «Мобильные стрелки».
    -
       type: heading
@@ -304,48 +304,48 @@ settings:
       type: class-toggle
       title: '"Navigate back" button'
       title.ru: Кнопка «Вернуться назад»
-      description: Hide "Navigate back" button.
+      description: Hide the "Navigate back" button.
       description.ru: Скрыть кнопку «Вернуться назад».
    -
       id: hide-button-mobile-navbar-action-forward
       type: class-toggle
       title: '"Navigate forward" button'
-      title.ru: Кнопка «Вернуться вперед»
-      description: Hide "Navigate forward" button.
-      description.ru: Скрыть кнопку «Вернуться вперед».
+      title.ru: Кнопка «Перейти вперёд»
+      description: Hide the "Navigate forward" button.
+      description.ru: Скрыть кнопку «Перейти вперёд».
    -
       id: hide-button-mobile-navbar-action-quick-switcher
       type: class-toggle
       title: '"Quick switcher" button'
       title.ru: Кнопка «Быстрый переход»
-      description: Hide "Quick switcher" button.
+      description: Hide the "Quick switcher" button.
       description.ru: Скрыть кнопку «Быстрый переход».
    -
       id: hide-button-mobile-navbar-action-new-tab
       type: class-toggle
       title: '"New tab" button'
       title.ru: Кнопка «Новая вкладка»
-      description: Hide "New tab" button.
+      description: Hide the "New tab" button.
       description.ru: Скрыть кнопку «Новая вкладка».
    -
       id: hide-button-mobile-navbar-action-tabs
       type: class-toggle
       title: '"Open tabs" button'
       title.ru: Кнопка «Открыть вкладки»
-      description: Hide "Open tabs" button.
+      description: Hide the "Open tabs" button.
       description.ru: Скрыть кнопку «Открыть вкладки».
    -
       id: hide-button-mobile-navbar-action-menu
       type: class-toggle
       title: '"Ribbon menu" button'
       title.ru: Кнопка «Выпадающее меню»
-      description: Hide "Ribbon menu" button.
+      description: Hide the "Ribbon menu" button.
       description.ru: Скрыть кнопку «Выпадающее меню».
    -
       type: heading
       level: 2
       title: Desktop devices
-      title.ru: Десктопные устройства
+      title.ru: Компьютеры
       collapsed: true
    -
       type: heading
@@ -358,7 +358,7 @@ settings:
       type: class-toggle
       title: '"Help" button'
       title.ru: Кнопка «Помощь»
-      description: Hide "Help" button.
+      description: Hide the "Help" button.
       description.ru: Скрыть кнопку «Помощь».
    -
       type: heading
@@ -372,7 +372,7 @@ settings:
       title: '"Navigate back" button'
       title.ru: Кнопка «Вернуться назад»
       description: Select the position for the 1st button.
-      description.ru: Выберите позицию для 1-ой кнопки.
+      description.ru: Выберите позицию для 1-й кнопки.
       default: order-navbar-button-nth-child-1-1
       options:
          -
@@ -397,9 +397,9 @@ settings:
       id: order-navbar-button-nth-child-2
       type: class-select
       title: '"Navigate forward" button'
-      title.ru: Кнопка «Вернуться вперед»
+      title.ru: Кнопка «Перейти вперёд»
       description: Select the position for the 2nd button.
-      description.ru: Выберите позицию для 2-ой кнопки.
+      description.ru: Выберите позицию для 2-й кнопки.
       default: order-navbar-button-nth-child-2-2
       options:
          -
@@ -426,7 +426,7 @@ settings:
       title: '"Quick switcher" button'
       title.ru: Кнопка «Быстрый переход»
       description: Select the position for the 3rd button.
-      description.ru: Выберите позицию для 3-ей кнопки.
+      description.ru: Выберите позицию для 3-й кнопки.
       default: order-navbar-button-nth-child-3-3
       options:
          -
@@ -453,7 +453,7 @@ settings:
       title: '"New tab" button'
       title.ru: Кнопка «Новая вкладка»
       description: Select the position for the 4th button.
-      description.ru: Выберите позицию для 4-ой кнопки.
+      description.ru: Выберите позицию для 4-й кнопки.
       default: order-navbar-button-nth-child-4-4
       options:
          -
@@ -480,7 +480,7 @@ settings:
       title: '"Open tabs" button'
       title.ru: Кнопка «Открыть вкладки»
       description: Select the position for the 5th button.
-      description.ru: Выберите позицию для 5-ой кнопки.
+      description.ru: Выберите позицию для 5-й кнопки.
       default: order-navbar-button-nth-child-5-5
       options:
          -
@@ -507,7 +507,7 @@ settings:
       title: '"Ribbon menu" button'
       title.ru: Кнопка «Выпадающее меню»
       description: Select the position for the 6th button.
-      description.ru: Выберите позицию для 6-ой кнопки.
+      description.ru: Выберите позицию для 6-й кнопки.
       default: order-navbar-button-nth-child-6-6
       options:
          -

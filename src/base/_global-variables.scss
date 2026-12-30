@@ -166,7 +166,13 @@ body {
 
    /* SUBSECTION: Tables */
    --font-weight-table-titles: 700;
-   --table-header-background: var(--background-secondary);
+   --table-header-background: var(--background-primary);
+   --table-header-background-hover: var(--background-primary-alt);
+   --table-row-background-hover: var(--background-primary-alt);
+   --table-row-alt-background: var(--background-secondary);
+   --table-row-alt-background-hover: var(--background-primary-alt);
+   --table-border-color: var(--divider-color);
+   --table-border-width: var(--lumines-border-width);
 
    /* SUBSECTION: Metadata */
    --pill-color-remove: var(--text-faint);

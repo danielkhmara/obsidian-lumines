@@ -4499,17 +4499,22 @@ body .dataview.result-group {
   color: var(--callout-title-color);
 }
 
+.callout {
+  --lumines-callout-gap: calc(var(--size-4-2) + 0.3em);
+  --callout-content-indent: calc(var(--custom-icon-size) + var(--lumines-callout-gap));
+}
+
+.callout-title {
+  column-gap: var(--lumines-callout-gap);
+}
+
 .callout-title > .callout-icon {
-  width: var(--icon-size);
+  width: var(--custom-icon-size);
   justify-content: center;
 }
 
-.callout-title > .callout-icon::before {
-  flex-shrink: 0;
-}
-
-.callout-content ul li {
-  margin-inline-start: 1.7em;
+.callout-content > :is(ul, ol) > li {
+  margin-inline-start: 0;
 }
 
 /* SECTION: Callout Icons */

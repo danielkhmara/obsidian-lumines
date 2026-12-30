@@ -609,6 +609,13 @@ ul.dataview-ul:not(.has-list-bullet) {
   margin-inline-start: 0px;
 }
 
+:is(.block-language-dataview, .block-language-dataviewjs) table,
+table.dataview {
+  --table-header-background-hover: var(--table-header-background);
+  --table-row-background-hover: var(--table-background);
+  --table-row-alt-background-hover: var(--table-row-alt-background);
+}
+
 .dataview.table-view-table {
   table-layout: fixed;
   box-sizing: border-box;
@@ -650,10 +657,6 @@ body .dataview.small-text {
   background-color: var(--table-header-background);
 }
 
-.dataview.table-view-table > thead > tr:hover > th {
-  background-color: var(--table-header-background-hover);
-}
-
 .dataview.table-view-table:has(> thead > tr > th:nth-child(4)) {
   table-layout: auto;
 }
@@ -687,14 +690,6 @@ body .dataview.small-text {
 
 .dataview.table-view-table > tbody > tr:nth-child(even) {
   background-color: var(--background-primary);
-}
-
-.dataview.table-view-table > tbody > tr:hover {
-  background-color: var(--table-row-background-hover);
-}
-
-.dataview.table-view-table > tbody > tr:nth-child(odd):hover {
-  background-color: var(--table-row-alt-background-hover);
 }
 
 body .dataview.result-group {

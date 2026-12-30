@@ -265,7 +265,6 @@ body {
   --link-external-decoration-hover: none;
 
   /* SUBSECTION: Tables */
-  --font-weight-table-titles: 700;
   --table-header-background: var(--background-primary);
   --table-header-background-hover: var(--background-primary-alt);
   --table-row-background-hover: var(--background-primary-alt);
@@ -425,7 +424,7 @@ li.is-collapsed .list-bullet::after,
 }
 
 /* SECTION: Tables */
-:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .bases-view table)),
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar)),
 .dataview.table-view-table {
   border-collapse: separate;
   border-spacing: 0;
@@ -434,40 +433,17 @@ li.is-collapsed .list-bullet::after,
   overflow: hidden;
 }
 
-:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview, .bases-view table)) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview)) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
   border-top-width: 0;
   border-left-width: 0;
 }
 
-:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview, .bases-view table)) > :is(thead, tbody, tfoot) > tr > :last-child {
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview)) > :is(thead, tbody, tfoot) > tr > :last-child {
   border-right-width: 0;
 }
 
-:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview, .bases-view table)) > :last-child > tr:last-child > :is(th, td) {
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview)) > :last-child > tr:last-child > :is(th, td) {
   border-bottom-width: 0;
-}
-
-/* SECTION: Bases Plugin */
-.bases-cards-label,
-.bases-table-header-name {
-  font-weight: var(--font-weight-table-titles);
-}
-
-.bases-view .metadata-input-longtext:empty::before {
-  color: var(--text-faint);
-}
-
-.bases-view .bases-table-container:not(.mod-multiline) .bases-td a.internal-link {
-  display: inline-block;
-  max-width: 100%;
-  vertical-align: middle;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.bases-view {
-  scrollbar-gutter: auto;
 }
 
 /* SECTION: Sidebar */

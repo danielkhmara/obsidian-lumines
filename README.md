@@ -143,7 +143,7 @@
 <h2>Plugin support</h2>
 
 <p>
-  Lumines styles embedded and full-page Bases tables and cards, Calendar, and Dataview tables, lists, inline fields and query errors. Single-line Bases cells truncate long links. Enable multiline rows in Bases to wrap them. Dataview tables use a fixed layout for up to three columns and automatic sizing for wider tables.
+  Lumines styles Calendar and Dataview tables, lists, inline fields and query errors. Dataview tables use a fixed layout for up to three columns and automatic sizing for wider tables.
 </p>
 
 <p>

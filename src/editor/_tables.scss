@@ -1,5 +1,5 @@
 /* SECTION: Tables */
-:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .bases-view table)),
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar)),
 .dataview.table-view-table {
    border-collapse: separate;
    border-spacing: 0;
@@ -9,7 +9,7 @@
 }
 
 // Draw each internal grid line once. Dataview supplies its own cell borders.
-:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview, .bases-view table)) {
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview)) {
    > :is(thead, tbody, tfoot) > tr > :is(th, td) {
       border-top-width: 0;
       border-left-width: 0;

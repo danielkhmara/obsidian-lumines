@@ -399,6 +399,29 @@ ul {
   list-style-type: circle;
 }
 
+/* SECTION: Tables */
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .bases-view table)),
+.dataview.table-view-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: var(--table-border-width) solid var(--table-border-color);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview, .bases-view table)) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+  border-top-width: 0;
+  border-left-width: 0;
+}
+
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview, .bases-view table)) > :is(thead, tbody, tfoot) > tr > :last-child {
+  border-right-width: 0;
+}
+
+:is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table:not(:where(.calendar, .dataview, .bases-view table)) > :last-child > tr:last-child > :is(th, td) {
+  border-bottom-width: 0;
+}
+
 /* SECTION: Bases Plugin */
 .bases-cards-label,
 .bases-table-header-name {

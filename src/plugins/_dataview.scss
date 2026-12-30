@@ -208,6 +208,12 @@ table.dataview {
 }
 
 /* SUBSECTION: Optional pinned column */
+@supports not (container-type: scroll-state) {
+   // Truncated headers have their own overflow. Track the query block explicitly.
+   .lumines-pin-dataview-column :is(.block-language-dataview, .block-language-dataviewjs) {
+      scroll-timeline: --lumines-dataview-x inline;
+   }
+}
 .lumines-pin-dataview-column .dataview.table-view-table {
    // Keep the query block as the nearest scroll container.
    overflow: clip;
@@ -224,18 +230,36 @@ table.dataview {
       }
 
       // An overlay never changes column widths or creates overflow by itself.
+      &::after {
+         position: absolute;
+         inset-block: 0;
+         inset-inline-end: 0;
+         width: 1px;
+         background-color: var(--table-border-color);
+         pointer-events: none;
+      }
+
       @container scroll-state(stuck: inline-start) {
+         &::after { content: ""; }
+      }
+
+      // WebKit can track inline scrolling even without sticky state queries.
+      // An inactive timeline (no overflow) leaves the divider transparent.
+      @supports (scroll-timeline: --lumines-dataview-x inline) and (animation-range: 0px 1px) and (not (container-type: scroll-state)) {
          &::after {
             content: "";
-            position: absolute;
-            inset-block: 0;
-            inset-inline-end: 0;
-            width: 1px;
-            background-color: var(--table-border-color);
-            pointer-events: none;
+            opacity: 0;
+            animation: lumines-pinned-divider auto steps(1, end) forwards;
+            animation-timeline: --lumines-dataview-x;
+            animation-range: 0px 1px;
          }
       }
    }
+}
+
+@keyframes lumines-pinned-divider {
+   from { opacity: 0; }
+   to { opacity: 1; }
 }
 
 /* SUBSECTION: Groups and Counters */

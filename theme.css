@@ -870,6 +870,12 @@ table.dataview {
 }
 
 /* SUBSECTION: Optional pinned column */
+@supports not (container-type: scroll-state) {
+  .lumines-pin-dataview-column :is(.block-language-dataview, .block-language-dataviewjs) {
+    scroll-timeline: --lumines-dataview-x inline;
+  }
+}
+
 .lumines-pin-dataview-column .dataview.table-view-table {
   overflow: clip;
   isolation: isolate;
@@ -886,15 +892,38 @@ table.dataview {
   background-color: inherit;
 }
 
+.lumines-pin-dataview-column .dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td):first-child:not(:only-child, [colspan]:not([colspan="1"]))::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 1px;
+  background-color: var(--table-border-color);
+  pointer-events: none;
+}
+
 @container scroll-state(stuck: inline-start) {
   .lumines-pin-dataview-column .dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td):first-child:not(:only-child, [colspan]:not([colspan="1"]))::after {
     content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    width: 1px;
-    background-color: var(--table-border-color);
-    pointer-events: none;
+  }
+}
+
+@supports (scroll-timeline: --lumines-dataview-x inline) and (animation-range: 0px 1px) and (not (container-type: scroll-state)) {
+  .lumines-pin-dataview-column .dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td):first-child:not(:only-child, [colspan]:not([colspan="1"]))::after {
+    content: "";
+    opacity: 0;
+    animation: lumines-pinned-divider auto steps(1, end) forwards;
+    animation-timeline: --lumines-dataview-x;
+    animation-range: 0px 1px;
+  }
+}
+
+@keyframes lumines-pinned-divider {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 

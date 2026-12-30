@@ -109,7 +109,7 @@ export async function testDataview(page) {
       const fixed = [header, cell].every(el => Math.abs(el.getBoundingClientRect().left - bounds.left) < 1);
       const divider = [header, cell].map(el => {
         const line = getComputedStyle(el, '::after');
-        if (line.content === 'none') return false;
+        if (line.content === 'none' || line.opacity === '0') return false;
         return line.backgroundColor === getComputedStyle(header).borderBottomColor ? true : 'wrong color';
       });
       return { fixed, divider, overflow: block.scrollWidth > block.clientWidth };
@@ -124,6 +124,12 @@ export async function testDataview(page) {
     const end = await measure();
     const groupMoves = group.getBoundingClientRect().left < block.getBoundingClientRect().left;
     const clear = block.querySelector('th:last-child').getBoundingClientRect().left >= header.getBoundingClientRect().right - 1;
+    block.scrollLeft = 4;
+    const partial = await measure();
+    block.scrollLeft = 0;
+    const reset = await measure();
+    block.scrollLeft = block.scrollWidth;
+    await measure();
     pane.style.width = '960px';
     const wide = await measure();
     pane.style.width = '300px';
@@ -131,15 +137,17 @@ export async function testDataview(page) {
     document.body.classList.remove('lumines-pin-dataview-column');
     block.scrollLeft = block.scrollWidth;
     const off = await measure();
-    return { start, end, wide, narrow, off, groupMoves, clear, before, after };
+    return { start, end, partial, reset, wide, narrow, off, groupMoves, clear, before, after };
   });
   assert.deepEqual(states.before, states.after);
   assert.ok(states.start.overflow && states.end.fixed && states.groupMoves && states.clear);
   assert.ok(!states.wide.overflow && states.narrow.overflow && !states.off.fixed);
-  for (const state of [states.start, states.wide, states.narrow, states.off]) {
+  for (const state of [states.start, states.reset, states.wide, states.narrow, states.off]) {
     assert.deepEqual(state.divider, [false, false]);
   }
-  if (await page.evaluate(() => CSS.supports('container-type: scroll-state'))) {
+  if (await page.evaluate(() => CSS.supports('container-type: scroll-state') ||
+      (CSS.supports('scroll-timeline: --lumines-dataview-x inline') && CSS.supports('animation-range: 0px 1px')))) {
+    assert.deepEqual(states.partial.divider, [true, true]);
     assert.deepEqual(states.end.divider, [true, true]);
   }
 }

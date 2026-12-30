@@ -82,10 +82,6 @@ table.dataview {
    overflow-wrap: anywhere;
 }
 
-body .dataview.small-text {
-   color: var(--text-faint);
-}
-
 .dataview.table-view-table > thead > tr > th {
    padding: 0.5rem var(--lumines-dataview-cell-padding);
    border-bottom: var(--table-border-width) solid var(--table-border-color);
@@ -104,16 +100,25 @@ body .dataview.small-text {
    background-color: var(--background-primary);
 }
 
+/* SUBSECTION: Groups and Counters */
+body .dataview.small-text {
+   color: var(--text-faint);
+}
+
 body .dataview.result-group {
    padding: 0.5rem 0;
 }
 
+/* SUBSECTION: Error Messages */
 .dataview.dataview-error,
 .dataview.dataview-error-box {
    position: relative;
    overflow: hidden;
    border: none;
-   font-size: 0.6em;
+   isolation: isolate;
+   overflow-wrap: anywhere;
+   white-space: pre-wrap;
+   font-size: var(--font-smaller);
    font-weight: 600;
 }
 
@@ -127,18 +132,27 @@ body .dataview.result-group {
    position: absolute;
    content: '';
    inset: -20%;
+   pointer-events: none;
+   z-index: -1;
    background:
       radial-gradient(
          circle at 50% 100%,
          hsla(var(--primary-red), 0.15) 0%,
          transparent 60%
       );
-   animation: cosmic-pulse 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+   animation: lumines-cosmic-pulse 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
    opacity: 0.7;
    filter: blur(8px);
 }
 
-@keyframes cosmic-pulse {
+@media (prefers-reduced-motion: reduce) {
+   .dataview.dataview-error-box::before,
+   .dataview.dataview-error::before {
+      animation: none;
+   }
+}
+
+@keyframes lumines-cosmic-pulse {
    0%, 100% {
       opacity: 0.4;
       transform: scale(0.95);

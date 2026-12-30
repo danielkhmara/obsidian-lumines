@@ -581,7 +581,7 @@ ul.dataview-ul {
 
 .block-language-dataview,
 .cm-preview-code-block.cm-embed-block.markdown-rendered:has(.block-language-dataviewjs):not(:has(.block-language-dataviewjs .callout)) {
-  outline: 1px solid var(--background-primary-alt);
+  outline: var(--lumines-border-width) solid var(--divider-color);
   border-radius: var(--radius-m);
 }
 
@@ -607,8 +607,12 @@ body .dataview.small-text {
   cursor: default;
   white-space: nowrap;
   padding: 0.5rem var(--cell-padding-x);
-  border-bottom: 1px solid var(--background-primary-alt);
-  background-color: var(--background-primary);
+  border-bottom: var(--table-border-width) solid var(--table-border-color);
+  background-color: var(--table-header-background);
+}
+
+.dataview.table-view-table > thead > tr:hover > th {
+  background-color: var(--table-header-background-hover);
 }
 
 .dataview.table-view-table:has(> thead > tr > th:nth-child(4)) {
@@ -638,14 +642,20 @@ body .dataview.small-text {
   white-space: normal;
 }
 
-.dataview.table-view-table > tbody > tr,
-.dataview.table-view-table > tbody > tr:hover {
-  background-color: var(--background-secondary);
+.dataview.table-view-table > tbody > tr:nth-child(odd) {
+  background-color: var(--table-row-alt-background);
 }
 
-.dataview.table-view-table > tbody > tr:nth-child(2n),
-.dataview.table-view-table > tbody > tr:hover:nth-child(2n) {
+.dataview.table-view-table > tbody > tr:nth-child(even) {
   background-color: var(--background-primary);
+}
+
+.dataview.table-view-table > tbody > tr:hover {
+  background-color: var(--table-row-background-hover);
+}
+
+.dataview.table-view-table > tbody > tr:nth-child(odd):hover {
+  background-color: var(--table-row-alt-background-hover);
 }
 
 body .dataview.result-group {

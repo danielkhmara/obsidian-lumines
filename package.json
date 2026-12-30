@@ -9,14 +9,16 @@
     "validate": "node scripts/validate.mjs",
     "build:check": "node build.mjs --check",
     "check": "npm run lint && npm run build:check && npm run validate",
-    "test:browser": "node scripts/browser.mjs"
+    "test:browser": "node scripts/browser.mjs",
+    "lint:obsidian": "stylelint --config .stylelintrc.obsidian.json --custom-formatter ./scripts/obsidian-report.mjs theme.css"
   },
   "devDependencies": {
     "@xmldom/xmldom": "^0.9.12",
     "playwright-core": "^1.66.1",
     "postcss-scss": "^4.0.9",
     "sass": "^2.3.0",
-    "stylelint": "^16.26.1",
+    "stylelint": "^17.16.0",
+    "stylelint-config-obsidianmd": "^0.1.0",
     "yaml": "^2.9.1"
   }
 }

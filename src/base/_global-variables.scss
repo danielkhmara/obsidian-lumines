@@ -29,9 +29,9 @@ body {
    --blue-h: 207;
    --blue-s: 86%;
    --blue-l: 57%;
-   --indigo-h: 228;
-   --indigo-s: 96%;
-   --indigo-l: 72%;
+   --indigo-h: var(--accent-h);
+   --indigo-s: var(--accent-s);
+   --indigo-l: var(--accent-l);
    --violet-h: 259;
    --violet-s: 90%;
    --violet-l: 70%;
@@ -66,7 +66,7 @@ body {
    --text-normal: var(--color-base-90);
    --text-muted: var(--color-base-70);
    --text-faint: var(--color-base-50);
-   --inline-title-color: var(--text-normal);
+   --inline-title-color: var(--text-muted);
    --filename-margin-bottom: 0.8rem;
 
    /* SUBSECTION: Borders and Corners */
@@ -78,7 +78,7 @@ body {
    /* SUBSECTION: Icons */
    --custom-icon-size: 1.2em;
    --icon-color-active: var(--color-base-80);
-   --collapse-icon-color-collapsed: var(--color-accent);
+   --collapse-icon-color: var(--text-faint);
 
    /* SUBSECTION: Controls */
    --components-background: var(--color-base-20);
@@ -110,15 +110,15 @@ body {
    --titlebar-background: var(--background-secondary);
    --titlebar-background-focused: var(--background-secondary);
    --nav-item-color: var(--text-muted);
-   --nav-item-color-hover: var(--text-muted);
-   --nav-item-color-active: var(--text-muted);
+   --nav-item-color-hover: var(--text-normal);
+   --nav-item-color-active: var(--text-normal);
    --nav-item-background-hover: transparent;
    --nav-item-background-active: transparent;
-   --nav-indentation-guide-color: rgba(var(--mono-rgb-100), 0.07);
+   --nav-indentation-guide-color: rgba(var(--mono-rgb-100), 0.06);
 
    /* SUBSECTION: Workspace Tabs */
    --tab-text-color: var(--text-faint);
-   --tab-text-color-active: var(--text-muted);
+   --tab-text-color-active: var(--text-normal);
    --tab-text-color-focused: var(--text-faint);
    --tab-text-color-focused-active: var(--text-faint);
    --tab-text-color-focused-active-current: var(--text-normal);
@@ -128,8 +128,8 @@ body {
    --tab-outline-color: var(--divider-color);
 
    /* SUBSECTION: Scrollbar */
-   --scrollbar-thumb-bg: rgba(var(--mono-rgb-100), 0.05);
-   --scrollbar-active-thumb-bg: rgba(var(--mono-rgb-100), 0.1);
+   --scrollbar-thumb-bg: rgba(var(--mono-rgb-100), 0.06);
+   --scrollbar-active-thumb-bg: rgba(var(--mono-rgb-100), 0.08);
 
    /* SUBSECTION: Headings Typography */
    --h1-color: var(--color-accent);
@@ -169,6 +169,7 @@ body {
 
    /* SUBSECTION: Metadata */
    --pill-color-remove: var(--text-faint);
+   --pill-color-remove-hover: var(--text-muted);
    --metadata-label-text-color: var(--text-muted);
    --metadata-input-text-color: var(--text-normal);
    --metadata-property-radius: var(--radius-m);
@@ -229,7 +230,7 @@ body {
    /* SUBSECTION: Graph Plugin */
    --graph-controls-width: 240px;
    --graph-text: var(--text-normal);
-   --graph-node: var(--color-base-70);
+   --graph-node: var(--text-muted);
    --graph-node-tag: var(--color-accent);
    --graph-node-unresolved: var(--text-faint);
    --graph-node-attachment: hsl(var(--primary-yellow));

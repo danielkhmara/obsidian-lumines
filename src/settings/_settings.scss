@@ -102,6 +102,14 @@ settings:
       default: 0.3
       format: em
    -
+      id: lumines-pin-dataview-column
+      type: class-toggle
+      default: false
+      title: Pin the first Dataview column
+      title.ru: Закрепить первый столбец Dataview
+      description: Keep the first column visible when scrolling Dataview and DataviewJS tables horizontally.
+      description.ru: Первый столбец остаётся видимым при горизонтальной прокрутке таблиц Dataview и DataviewJS.
+   -
       id: hide-media-captions
       type: class-toggle
       title: Hide media captions

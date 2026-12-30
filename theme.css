@@ -694,7 +694,14 @@ ul.dataview-ul:not(.has-list-bullet) {
 
 /* SUBSECTION: Query Containers */
 :is(.block-language-dataview, .block-language-dataviewjs):has(.table-view-table) {
+  --scrollbar-thumb-bg: rgba(var(--mono-rgb-100), 0.22);
+  --scrollbar-active-thumb-bg: rgba(var(--mono-rgb-100), 0.36);
+
+  container: dataview-query / inline-size;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
 
 .block-language-dataview,
@@ -726,16 +733,23 @@ table.dataview {
 }
 
 .dataview.table-view-table {
-  --lumines-dataview-cell-padding: clamp(0.75rem, 3vw, 1rem);
+  --lumines-dataview-cell-padding: 1rem;
+  --lumines-dataview-row-padding: 0.625rem;
+  --lumines-dataview-min: 5rem;
+  --lumines-dataview-text: 18em;
+  --lumines-dataview-secondary: 14em;
+  --lumines-dataview-title-size: 1.08em;
+  --lumines-dataview-heading: 14ch;
+  --lumines-dataview-cover: 7rem;
 
   table-layout: auto;
-  width: max-content;
-  min-width: 100%;
+  width: 100%;
   margin-block: 0;
 }
 
 .dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td) {
-  min-width: 5rem;
+  min-width: var(--lumines-dataview-min);
+  box-sizing: border-box;
   cursor: default;
 }
 
@@ -743,11 +757,22 @@ table.dataview {
   overflow: visible;
   text-overflow: clip;
   white-space: normal;
+  overflow-wrap: inherit;
+}
+
+.dataview.table-view-table > tbody > tr > td :is(ul, ol).dataview-result-list-ul {
+  padding-inline-start: 1.4em;
+  overflow-wrap: anywhere;
+}
+
+.dataview.table-view-table > tbody > tr > td :is(a.tag, .external-link) {
   overflow-wrap: anywhere;
 }
 
 .dataview.table-view-table > thead > tr > th {
-  max-width: 14ch;
+  max-width: var(--lumines-dataview-heading);
+  font-size: var(--lumines-dataview-title-size);
+  line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -757,14 +782,39 @@ table.dataview {
 }
 
 .dataview.table-view-table > tbody > tr > td {
-  max-width: 16em;
+  max-width: var(--lumines-dataview-text);
+  vertical-align: top;
+  line-height: 1.45;
   white-space: normal;
   overflow-wrap: anywhere;
-  padding: 10px var(--lumines-dataview-cell-padding);
+  text-wrap: pretty;
+  word-break: normal;
+  padding: var(--lumines-dataview-row-padding) var(--lumines-dataview-cell-padding);
+}
+
+.dataview.table-view-table:has(> thead > tr > th:nth-child(4)) {
+  width: max-content;
+  min-width: 100%;
+}
+
+@container dataview-query (max-width: 40rem) {
+  .lumines-pin-dataview-column .dataview.table-view-table:has(> thead > tr > th:nth-child(4)) {
+    --lumines-dataview-text: min(16em, 42cqi);
+    --lumines-dataview-secondary: min(14em, 56cqi);
+    --lumines-dataview-heading: min(12ch, 42cqi);
+  }
+}
+
+.dataview.table-view-table > tbody > tr > td:first-child:has(img) + td {
+  min-width: 7.5em;
+}
+
+.dataview.table-view-table > tbody > tr > td:first-child:has(img) ~ td {
+  overflow-wrap: break-word;
 }
 
 .dataview.table-view-table > tbody > tr > td:not(:first-child) {
-  max-width: 13em;
+  max-width: var(--lumines-dataview-secondary);
 }
 
 .dataview.table-view-table > tbody > tr:nth-child(odd) {
@@ -773,6 +823,79 @@ table.dataview {
 
 .dataview.table-view-table > tbody > tr:nth-child(even) {
   background-color: var(--background-primary);
+}
+
+.dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td):first-child {
+  padding-inline-start: 1rem;
+}
+
+.dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td):last-child {
+  padding-inline-end: 1rem;
+}
+
+@container dataview-query (max-width: 34rem) {
+  .dataview.table-view-table {
+    --lumines-dataview-cell-padding: 0.625rem;
+    --lumines-dataview-min: 4rem;
+    --lumines-dataview-heading: 8rem;
+    --lumines-dataview-title-size: 1em;
+    --lumines-dataview-text: 13em;
+    --lumines-dataview-secondary: 13em;
+    --lumines-dataview-cover: 6rem;
+    --lumines-dataview-cover: clamp(5rem, 26cqi, 6rem);
+  }
+}
+
+@supports not (container-type: inline-size) {
+  body.is-mobile .dataview.table-view-table {
+    --lumines-dataview-cell-padding: 0.625rem;
+    --lumines-dataview-min: 4rem;
+    --lumines-dataview-heading: 8rem;
+    --lumines-dataview-title-size: 1em;
+    --lumines-dataview-text: 13em;
+    --lumines-dataview-secondary: 13em;
+    --lumines-dataview-cover: 6rem;
+  }
+}
+
+.dataview.table-view-table > tbody > tr > td :is(img, .image-embed) {
+  max-width: var(--lumines-dataview-cover);
+}
+
+.dataview.table-view-table > tbody > tr > td img {
+  vertical-align: middle;
+  height: auto;
+  max-height: calc(var(--lumines-dataview-cover) * 1.5);
+  object-fit: contain;
+}
+
+/* SUBSECTION: Optional pinned column */
+.lumines-pin-dataview-column .dataview.table-view-table {
+  overflow: clip;
+  isolation: isolate;
+}
+
+.lumines-pin-dataview-column .dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td):first-child:not(:only-child, [colspan]:not([colspan="1"])) {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  container-type: scroll-state;
+}
+
+.lumines-pin-dataview-column .dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td):first-child:not(:only-child, [colspan]:not([colspan="1"])):where(td) {
+  background-color: inherit;
+}
+
+@container scroll-state(stuck: inline-start) {
+  .lumines-pin-dataview-column .dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td):first-child:not(:only-child, [colspan]:not([colspan="1"]))::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 1px;
+    background-color: var(--table-border-color);
+    pointer-events: none;
+  }
 }
 
 /* SUBSECTION: Groups and Counters */
@@ -6947,6 +7070,14 @@ settings:
       description.ru: Задайте значение в единицах em.
       default: 0.3
       format: em
+   -
+      id: lumines-pin-dataview-column
+      type: class-toggle
+      default: false
+      title: Pin the first Dataview column
+      title.ru: Закрепить первый столбец Dataview
+      description: Keep the first column visible when scrolling Dataview and DataviewJS tables horizontally.
+      description.ru: Первый столбец остаётся видимым при горизонтальной прокрутке таблиц Dataview и DataviewJS.
    -
       id: hide-media-captions
       type: class-toggle

@@ -143,11 +143,11 @@
 <h2>Plugin support</h2>
 
 <p>
-  Lumines styles Calendar and Dataview tables, lists, inline fields and query errors. Dataview tables use a fixed layout for up to three columns and automatic sizing for wider tables.
+  Lumines styles Calendar and Dataview tables, lists, inline fields and query errors. Dataview columns share the available width based on their headings and values. Wide tables scroll inside the query block. Tables with four or more columns keep their natural widths up to the cell limits. Covers scale with the available space and keep their aspect ratio. Long headings stay on one line with an ellipsis, while values wrap.
 </p>
 
 <p>
-  Style Settings provides 26 controls. <strong>Hover intensity (%)</strong> adjusts folder, tag, link and checkbox colors from 0% to 30% (default 15%). Enable <strong>Hide media captions</strong> to hide source paths below images and videos. The search toggle hides the More options button in the search bar. Mobile toolbar positions range from 1 to 6. Buttons with the same position keep their original relative order. Setting titles and descriptions are available in English and Russian. Dropdown labels use the original names.
+  Style Settings provides 27 controls. Enable <strong>Pin the first Dataview column</strong> in General theme settings to keep row labels visible during horizontal scrolling in Dataview and DataviewJS. <strong>Hover intensity (%)</strong> adjusts folder, tag, link and checkbox colors from 0% to 30% (default 15%). Enable <strong>Hide media captions</strong> to hide source paths below images and videos. The search toggle hides the More options button in the search bar. Mobile toolbar positions range from 1 to 6. Buttons with the same position keep their original relative order. Setting titles and descriptions are available in English and Russian. Dropdown labels use the original names.
 </p>
 
 <h2>Development</h2>

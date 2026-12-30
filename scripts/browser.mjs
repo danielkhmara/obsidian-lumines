@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { testDataview } from './dataview.mjs';
 import { chromium } from 'playwright-core';
 
 const channel = process.env.BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chrome');
@@ -146,6 +147,7 @@ try {
   assert.match(await style(arrow, 'maskImage'), /icon-tabler-chevron-right/);
   await page.locator('.is-collapsed').evaluate(el => el.classList.remove('is-collapsed'));
   assert.match(await style(arrow, 'maskImage'), /icon-tabler-chevron-down/);
+  await testDataview(page);
   console.log('Browser regression checks passed on ' + channel);
 } finally {
   await browser.close();

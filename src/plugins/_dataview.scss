@@ -74,7 +74,7 @@ table.dataview {
 }
 
 .dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td) {
-   min-width: 6rem;
+   min-width: 5rem;
    cursor: default;
 }
 
@@ -86,6 +86,9 @@ table.dataview {
 }
 
 .dataview.table-view-table > thead > tr > th {
+   max-width: 14ch;
+   overflow: hidden;
+   text-overflow: ellipsis;
    white-space: nowrap;
    padding: 0.5rem var(--lumines-dataview-cell-padding);
    border-bottom: var(--table-border-width) solid var(--table-border-color);
@@ -93,10 +96,15 @@ table.dataview {
 }
 
 .dataview.table-view-table > tbody > tr > td {
-   max-width: clamp(14em, 60vw, 22em);
+   max-width: 16em;
    white-space: normal;
    overflow-wrap: anywhere;
    padding: 10px var(--lumines-dataview-cell-padding);
+}
+
+// Leave room for the primary column while wrapping secondary values sooner.
+.dataview.table-view-table > tbody > tr > td:not(:first-child) {
+   max-width: 13em;
 }
 
 .dataview.table-view-table > tbody > tr:nth-child(odd) {

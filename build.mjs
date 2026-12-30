@@ -1,12 +1,21 @@
 import { readFileSync, watch, writeFileSync } from 'node:fs';
-import { compile } from 'sass';
+import { compile, SassString } from 'sass';
+
+function asset([path, mime]) {
+  const name = path.assertString().text;
+  const bytes = readFileSync('src/assets/' + name);
+  const data = name.endsWith('.svg')
+    ? 'image/svg+xml,' + encodeURI(bytes.toString().trim()).replaceAll('#', '%23').replaceAll('(', '%28').replaceAll(')', '%29')
+    : mime.assertString().text + ';base64,' + bytes.toString('base64');
+  return new SassString('url(data:' + data + ')', { quotes: false });
+}
 
 function build() {
   const { version, minAppVersion } = JSON.parse(readFileSync('manifest.json', 'utf8'));
   for (const value of [version, minAppVersion]) {
     if (!/^\d+\.\d+\.\d+$/.test(value)) throw new Error('Expected x.y.z versions in manifest.json');
   }
-  const { css } = compile('src/theme.scss', { charset: false });
+  const { css } = compile('src/theme.scss', { charset: false, functions: { 'asset($path, $mime: null)': asset } });
   // Sass omits the blank line after comments and some at-rules.
   const formatted = css
     .replace('{{version}}', version)
@@ -36,7 +45,7 @@ if (process.argv.includes('--watch')) {
     timer = setTimeout(rebuild, 100);
   }
   watch('src', { recursive: true }, (_, filename) => {
-    if (!filename || filename.endsWith('.scss')) scheduleBuild();
+    if (!filename || /\.(scss|svg|woff2)$/.test(filename)) scheduleBuild();
   });
   watch('.', (_, filename) => {
     if (filename === 'manifest.json') scheduleBuild();

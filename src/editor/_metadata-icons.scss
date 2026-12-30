@@ -13,7 +13,7 @@ $property-menu: ":is(.suggestion-container.mod-property-key .suggestion-flair, .
 $types: ".lucide-text, .lucide-list, .lucide-binary, .lucide-check-square, .lucide-calendar, .lucide-clock, .lucide-file-question, .lucide-tags, .lucide-forward";
 
 #{$property-menu} .svg-icon:is(#{$types}, .lucide-loader) {
-   background-color: currentColor;
+   background-color: currentcolor;
    -webkit-mask: var(--metadata-icon-mask) center / contain no-repeat;
    mask: var(--metadata-icon-mask) center / contain no-repeat;
    stroke: none;

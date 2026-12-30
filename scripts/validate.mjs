@@ -39,7 +39,7 @@ for (const item of settings) {
   }
 }
 
-const keys = [...css.matchAll(/\.metadata-property\[data-property-key="?([\w-]+)"?\]/g)].map(m => m[1]);
+const keys = [...css.matchAll(/\.metadata-property\[data-property-key="([\w-]+)"\]/g)].map(m => m[1]);
 unique(keys, 'property key');
 for (const key of keys) assert.ok(docs.includes(code(key)), key);
 assert.ok(docs.includes('defines ' + keys.length + ' property keys'));
@@ -52,13 +52,15 @@ for (const [, symbol, color, icon] of tasks) {
 }
 assert.ok(readme.includes(tasks.length + ' custom states'));
 const parser = new DOMParser({ onError(level, message) { throw new Error(message); } });
-const icons = [...css.matchAll(/url\(data:image\/svg\+xml,([^)]+)\)/g)];
+const icons = [...css.matchAll(/url\("data:image\/svg\+xml,([^"]+)"\)/g)];
 assert.ok(icons.length);
+assert.equal(icons.length, css.match(/data:image\/svg\+xml,/g).length);
 for (const [, data] of icons) {
   const svg = parser.parseFromString(decodeURIComponent(data), 'image/svg+xml');
   assert.equal(svg.documentElement.localName, 'svg');
 }
-const fonts = [...css.matchAll(/;base64,([^)]+)\)/g)];
+const fonts = [...css.matchAll(/;base64,([^"]+)"\)/g)];
 assert.ok(fonts.length);
+assert.equal(fonts.length, css.match(/;base64,/g).length);
 for (const [, data] of fonts) assert.equal(Buffer.from(data, 'base64').toString('ascii', 0, 4), 'wOF2');
 console.log({ settings: settings.length, keys: keys.length, tasks: tasks.length, icons: icons.length, fonts: fonts.length });

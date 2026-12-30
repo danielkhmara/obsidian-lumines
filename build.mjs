@@ -7,7 +7,7 @@ function asset([path, mime]) {
   const data = name.endsWith('.svg')
     ? 'image/svg+xml,' + encodeURI(bytes.toString().trim()).replaceAll('#', '%23').replaceAll('(', '%28').replaceAll(')', '%29')
     : mime.assertString().text + ';base64,' + bytes.toString('base64');
-  return new SassString('url(data:' + data + ')', { quotes: false });
+  return new SassString('url("data:' + data + '")', { quotes: false });
 }
 
 function build() {
@@ -16,12 +16,20 @@ function build() {
     if (!/^\d+\.\d+\.\d+$/.test(value)) throw new Error('Expected x.y.z versions in manifest.json');
   }
   const { css } = compile('src/theme.scss', { charset: false, functions: { 'asset($path, $mime: null)': asset } });
+  // Restore quotes removed by Sass, skipping comments and string contents.
+  const quoted = css.replace(
+    /\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\[([\w-]+)=([\w-]+)\]/g,
+    (match, name, value) => name ? '[' + name + '="' + value + '"]' : match
+  );
   // Sass omits the blank line after comments and some at-rules.
-  const formatted = css
+  const formatted = quoted
     .replace('{{version}}', version)
     .replace('{{minAppVersion}}', minAppVersion)
     .replace(/\n+(?=\/\* SECTION: )/g, '\n\n')
-    .replace(/([;}])\n(?= *\/\* SUBSECTION: )/g, '$1\n\n')
+    .replace(/([;}]|\*\/)\n(?= *\/\* SUBSECTION: )/g, '$1\n\n')
+    // Separate custom properties from adjacent ordinary declarations.
+    .replace(/^( +-?[a-z][\w-]*: .*;)\n(?= +--)/gm, '$1\n\n')
+    .replace(/^( +--[\w-]+: .*;)\n(?= +[a-z])/gm, '$1\n\n')
     .replace(/^( *})\n(?= *[^}\s])/gm, '$1\n\n');
   const output = formatted + '\n';
   if (process.argv.includes('--check')) {

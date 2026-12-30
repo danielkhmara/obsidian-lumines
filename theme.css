@@ -161,53 +161,77 @@ body {
   --primary-gray: var(--gray-h), var(--gray-s), var(--gray-l);
   --primary-white: var(--white-h), var(--white-s), var(--white-l);
 
-  /* SUBSECTION: Background and Typography Colors */
+  /* SUBSECTION: Background and Text */
   --background-primary: var(--color-base-00);
   --background-primary-alt: var(--color-base-10);
   --background-secondary: var(--color-base-05);
+  --text-normal: var(--color-base-90);
   --text-muted: var(--color-base-70);
   --text-faint: var(--color-base-50);
-  --text-normal: var(--color-base-90);
   --inline-title-color: var(--text-normal);
-  --nav-item-color: var(--text-muted);
-  --nav-item-color-hover: var(--text-muted);
-  --nav-item-color-active: var(--text-muted);
+  --filename-margin-bottom: 0.8rem;
+
+  /* SUBSECTION: Borders and Corners */
+  --divider-color: var(--background-primary-alt);
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+
+  /* SUBSECTION: Icons */
+  --custom-icon-size: 1.2em;
+  --icon-color-active: var(--color-base-80);
+  --collapse-icon-color-collapsed: var(--color-accent);
+
+  /* SUBSECTION: Controls */
   --components-background: var(--color-base-20);
   --components-background-hover: var(--color-base-25);
-
-  /* SUBSECTION: UI Component Styling */
-  --custom-icon-size: 1.2em;
-  --filename-margin-bottom: 0.8rem;
-  --divider-color: var(--background-primary-alt);
-  --icon-color-active: var(--color-base-80);
-  --prompt-border-color: var(--background-primary-alt);
-  --table-header-background: var(--background-secondary);
-  --slider-track-background: var(--components-background);
-  --search-result-background: var(--background-secondary);
-  --collapse-icon-color-collapsed: var(--color-accent);
-  --modal-radius: var(--radius-m);
-  --modal-border-color: var(--divider-color);
-  --titlebar-background: var(--background-secondary);
-  --titlebar-background-focused: var(--background-secondary);
   --background-modifier-border: var(--components-background);
   --background-modifier-border-hover: transparent;
   --background-modifier-border-focus: transparent;
   --background-modifier-active-hover: transparent;
+  --input-radius: var(--radius-m);
+  --slider-track-background: var(--components-background);
   --dropdown-background: var(--components-background);
   --dropdown-background-hover: var(--components-background-hover);
-}
 
-body, body:is(.theme-dark, .theme-light), body.is-mobile.theme-dark {
-  --background-modifier-form-field: var(--components-background);
-  --interactive-normal: var(--components-background);
-  --interactive-hover: var(--components-background-hover);
-}
+  /* SUBSECTION: Dialogs and Search */
+  --modal-radius: var(--radius-m);
+  --modal-border-color: var(--divider-color);
+  --prompt-border-color: var(--background-primary-alt);
+  --search-result-background: var(--background-secondary);
 
-body {
-  /* SUBSECTION: Border Radius */
-  --radius-s: 4px;
-  --radius-m: 8px;
-  --radius-l: 12px;
+  /* SUBSECTION: Popover */
+  --popover-width: 500px;
+  --popover-height: 300px;
+
+  /* SUBSECTION: Settings Layout */
+  --setting-items-radius: var(--radius-l);
+  --setting-items-background: var(--background-secondary);
+
+  /* SUBSECTION: Workspace */
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-muted);
+  --nav-item-color-active: var(--text-muted);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-indentation-guide-color: rgba(var(--mono-rgb-100), 0.07);
+
+  /* SUBSECTION: Workspace Tabs */
+  --tab-text-color: var(--text-faint);
+  --tab-text-color-active: var(--text-muted);
+  --tab-text-color-focused: var(--text-faint);
+  --tab-text-color-focused-active: var(--text-faint);
+  --tab-text-color-focused-active-current: var(--text-normal);
+  --tab-curve: var(--radius-m);
+  --tab-radius: var(--radius-s);
+  --tab-radius-active: var(--radius-m) var(--radius-m) 0 0;
+  --tab-outline-color: var(--divider-color);
+
+  /* SUBSECTION: Scrollbar */
+  --scrollbar-thumb-bg: rgba(var(--mono-rgb-100), 0.05);
+  --scrollbar-active-thumb-bg: rgba(var(--mono-rgb-100), 0.1);
 
   /* SUBSECTION: Headings Typography */
   --h1-color: var(--color-accent);
@@ -224,16 +248,24 @@ body {
   --h6-size: 1.0em;
   --header-padding-top: 0.3em;
 
-  /* SUBSECTION: Settings Layout */
-  --setting-items-radius: var(--radius-l);
-  --setting-items-background: var(--background-secondary);
-
   /* SUBSECTION: Markdown Typography */
   --hr-color: var(--background-primary-alt);
   --tag-color: var(--color-accent);
   --bold-color: var(--color-accent);
   --italic-color: var(--color-accent);
   --blockquote-border-color: var(--color-accent);
+
+  /* SUBSECTION: Links */
+  --link-color: var(--color-accent);
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --link-external-color: var(--color-accent);
+  --link-external-decoration: none;
+  --link-external-decoration-hover: none;
+
+  /* SUBSECTION: Tables */
+  --font-weight-table-titles: 700;
+  --table-header-background: var(--background-secondary);
 
   /* SUBSECTION: Metadata */
   --pill-color-remove: var(--text-faint);
@@ -258,10 +290,6 @@ body {
   --metadata-property-background: transparent;
   --metadata-property-background-hover: transparent;
   --metadata-property-background-active: transparent;
-
-  /* SUBSECTION: Popover */
-  --popover-width: 500px;
-  --popover-height: 300px;
 
   /* SUBSECTION: Callout */
   --callout-padding: 24px;
@@ -296,40 +324,6 @@ body {
   --code-function: rgb(152, 195, 121);
   --code-important: rgb(198, 120, 221);
 
-  /* SUBSECTION: Scrollbar */
-  --scrollbar-thumb-bg: rgba(var(--mono-rgb-100), 0.05);
-  --scrollbar-active-thumb-bg: rgba(var(--mono-rgb-100), 0.1);
-
-  /* SUBSECTION: Workspace */
-  --nav-item-background-hover: transparent;
-  --nav-item-background-active: transparent;
-  --nav-indentation-guide-color: rgba(var(--mono-rgb-100), 0.07);
-
-  /* SUBSECTION: Workspace Tabs */
-  --tab-text-color: var(--text-faint);
-  --tab-text-color-active: var(--text-muted);
-  --tab-text-color-focused: var(--text-faint);
-  --tab-text-color-focused-active: var(--text-faint);
-  --tab-text-color-focused-active-current: var(--text-normal);
-  --tab-curve: var(--radius-m);
-  --tab-radius: var(--radius-s);
-  --tab-radius-active: var(--radius-m) var(--radius-m) 0 0;
-  --tab-outline-color: var(--divider-color);
-
-  /* SUBSECTION: Table Typography */
-  --font-weight-table-titles: 700;
-
-  /* SUBSECTION: Input Fields */
-  --input-radius: var(--radius-m);
-
-  /* SUBSECTION: Links Appearance */
-  --link-decoration: none;
-  --link-decoration-hover: none;
-  --link-external-decoration: none;
-  --link-external-decoration-hover: none;
-  --link-color: var(--color-accent);
-  --link-external-color: var(--color-accent);
-
   /* SUBSECTION: Graph Plugin */
   --graph-controls-width: 240px;
   --graph-text: var(--text-normal);
@@ -339,6 +333,14 @@ body {
   --graph-node-attachment: hsl(var(--primary-yellow));
   --graph-node-focused: var(--background-modifier-border-focus);
   --graph-line: var(--color-base-30, var(--background-modifier-border-focus));
+
+  /* SUBSECTION: Form and Button Backgrounds */
+}
+
+body, body:is(.theme-dark, .theme-light), body.is-mobile.theme-dark {
+  --background-modifier-form-field: var(--components-background);
+  --interactive-normal: var(--components-background);
+  --interactive-hover: var(--components-background-hover);
 }
 
 /* SECTION: Media */

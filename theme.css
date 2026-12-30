@@ -576,14 +576,24 @@ body .dataview.inline-field-value {
 }
 
 /* SECTION: Dataview Plugin */
+/* SUBSECTION: Tags and Links */
 :where(.dataview, .block-language-dataview, .block-language-dataviewjs) a.tag {
   display: block;
-  width: auto;
-  max-width: fit-content;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.dataview .external-link {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* SUBSECTION: Lists */
 ul.dataview-ul:not(.has-list-bullet) {
   list-style-type: circle;
   padding-inline-start: var(--list-indent);
@@ -595,34 +605,12 @@ ul.dataview-ul:not(.has-list-bullet) {
 
 .dataview-result-list-li,
 .markdown-rendered .dataview-result-list-li {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
-.dataview .external-link {
-  display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.block-language-dataview.node-insert-event > table > tbody > tr > td > ul > li {
-  margin-inline-start: 0px;
-}
-
-:is(.block-language-dataview, .block-language-dataviewjs) table,
-table.dataview {
-  --table-header-background-hover: var(--table-header-background);
-  --table-row-background-hover: var(--table-background);
-  --table-row-alt-background-hover: var(--table-row-alt-background);
-}
-
-.dataview.table-view-table {
-  table-layout: fixed;
-  box-sizing: border-box;
-  min-width: max-content;
-  margin-block: 0;
-  --cell-padding-x: 1rem;
-  --cell-padding-y: 10px;
+/* SUBSECTION: Query Containers */
+.block-language-dataviewjs:has(.table-view-table) {
+  overflow-x: auto;
 }
 
 .block-language-dataview,
@@ -645,43 +633,44 @@ table.dataview {
   margin-block: 0;
 }
 
+/* SUBSECTION: Tables */
+:is(.block-language-dataview, .block-language-dataviewjs) table,
+table.dataview {
+  --table-header-background-hover: var(--table-header-background);
+  --table-row-background-hover: var(--table-background);
+  --table-row-alt-background-hover: var(--table-row-alt-background);
+}
+
+.dataview.table-view-table {
+  --lumines-dataview-cell-padding: clamp(0.5rem, 2%, 1rem);
+  table-layout: auto;
+  margin-block: 0;
+}
+
+.dataview.table-view-table > :is(thead, tbody) > tr > :is(th, td) {
+  min-width: 5rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  cursor: default;
+}
+
+.dataview.table-view-table :is(a.tag, .external-link, .internal-link) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 body .dataview.small-text {
   color: var(--text-faint);
 }
 
 .dataview.table-view-table > thead > tr > th {
-  cursor: default;
-  white-space: nowrap;
-  padding: 0.5rem var(--cell-padding-x);
+  padding: 0.5rem var(--lumines-dataview-cell-padding);
   border-bottom: var(--table-border-width) solid var(--table-border-color);
   background-color: var(--table-header-background);
 }
 
-.dataview.table-view-table:has(> thead > tr > th:nth-child(4)) {
-  table-layout: auto;
-}
-
-.dataview.table-view-table th,
-.dataview.table-view-table td {
-  min-width: 5rem;
-  max-width: 14.5rem;
-}
-
-@media (max-width: 600px) and (orientation: portrait) {
-  .dataview.table-view-table th,
-  .dataview.table-view-table td {
-    --font-text-diff-size: calc(16 - (var(--font-text-size) / 1px));
-    max-width: calc((14.5rem + var(--font-text-diff-size) * 1rem) / 2);
-  }
-}
-
 .dataview.table-view-table > tbody > tr > td {
-  cursor: default;
-  padding: var(--cell-padding-y) var(--cell-padding-x);
-}
-
-.dataview.table-view-table > tbody > tr > td span {
-  white-space: normal;
+  padding: 10px var(--lumines-dataview-cell-padding);
 }
 
 .dataview.table-view-table > tbody > tr:nth-child(odd) {

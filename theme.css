@@ -4432,8 +4432,13 @@ body .dataview.result-group {
   color: var(--callout-title-color);
 }
 
-.callout-title-inner {
-  margin-inline-start: 0.3em;
+.callout-title > .callout-icon {
+  width: var(--icon-size);
+  justify-content: center;
+}
+
+.callout-title > .callout-icon::before {
+  flex-shrink: 0;
 }
 
 .callout-content ul li {

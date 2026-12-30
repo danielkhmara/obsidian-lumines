@@ -776,41 +776,60 @@ body .dataview.result-group {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-background%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M4%208l4%20-4%22%20/%3E%3Cpath%20d=%22M14%204l-10%2010%22%20/%3E%3Cpath%20d=%22M4%2020l16%20-16%22%20/%3E%3Cpath%20d=%22M20%2010l-10%2010%22%20/%3E%3Cpath%20d=%22M20%2016l-4%204%22%20/%3E%3C/svg%3E);
 }
 
+/* SUBSECTION: Property Suggestions and Type Menu */
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon:is(.lucide-text, .lucide-list, .lucide-binary, .lucide-check-square,
+.lucide-calendar, .lucide-clock, .lucide-file-question, .lucide-tags,
+.lucide-forward, .lucide-loader) {
+  background-color: currentColor;
+  -webkit-mask: var(--metadata-icon-mask) center / contain no-repeat;
+  mask: var(--metadata-icon-mask) center / contain no-repeat;
+  stroke: none;
+}
+
 /* SUBSECTION: Native Properties by Type Icons */
-.metadata-property-icon .svg-icon.lucide-text {
+.metadata-property-icon .svg-icon.lucide-text,
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-text {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-align-left%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M4%206l16%200%22%20/%3E%3Cpath%20d=%22M4%2012l10%200%22%20/%3E%3Cpath%20d=%22M4%2018l14%200%22%20/%3E%3C/svg%3E);
 }
 
-.metadata-property-icon .svg-icon.lucide-list {
+.metadata-property-icon .svg-icon.lucide-list,
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-list {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-list%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M9%206l11%200%22%20/%3E%3Cpath%20d=%22M9%2012l11%200%22%20/%3E%3Cpath%20d=%22M9%2018l11%200%22%20/%3E%3Cpath%20d=%22M5%206l0%20.01%22%20/%3E%3Cpath%20d=%22M5%2012l0%20.01%22%20/%3E%3Cpath%20d=%22M5%2018l0%20.01%22%20/%3E%3C/svg%3E);
 }
 
-.metadata-property-icon .svg-icon.lucide-binary {
+.metadata-property-icon .svg-icon.lucide-binary,
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-binary {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-number%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M4%2017v-10l7%2010v-10%22%20/%3E%3Cpath%20d=%22M15%2017h5%22%20/%3E%3Cpath%20d=%22M15%2010a2.5%203%200%201%200%205%200a2.5%203%200%201%200%20-5%200%22%20/%3E%3C/svg%3E);
 }
 
-.metadata-property-icon .svg-icon.lucide-check-square {
+.metadata-property-icon .svg-icon.lucide-check-square,
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-check-square {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-checkbox%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M9%2011l3%203l8%20-8%22%20/%3E%3Cpath%20d=%22M20%2012v6a2%202%200%200%201%20-2%202h-12a2%202%200%200%201%20-2%20-2v-12a2%202%200%200%201%202%20-2h9%22%20/%3E%3C/svg%3E);
 }
 
-.metadata-property-icon .svg-icon.lucide-calendar {
+.metadata-property-icon .svg-icon.lucide-calendar,
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-calendar {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-calendar%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M4%207a2%202%200%200%201%202%20-2h12a2%202%200%200%201%202%202v12a2%202%200%200%201%20-2%202h-12a2%202%200%200%201%20-2%20-2v-12%22%20/%3E%3Cpath%20d=%22M16%203v4%22%20/%3E%3Cpath%20d=%22M8%203v4%22%20/%3E%3Cpath%20d=%22M4%2011h16%22%20/%3E%3C/svg%3E);
 }
 
-.metadata-property-icon .svg-icon.lucide-clock {
+.metadata-property-icon .svg-icon.lucide-clock,
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-clock {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-calendar-clock%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M10.5%2021h-4.5a2%202%200%200%201%20-2%20-2v-12a2%202%200%200%201%202%20-2h12a2%202%200%200%201%202%202v3%22%20/%3E%3Cpath%20d=%22M16%203v4%22%20/%3E%3Cpath%20d=%22M8%203v4%22%20/%3E%3Cpath%20d=%22M4%2011h10%22%20/%3E%3Cpath%20d=%22M14%2018a4%204%200%201%200%208%200a4%204%200%201%200%20-8%200%22%20/%3E%3Cpath%20d=%22M18%2016.5v1.5l.5%20.5%22%20/%3E%3C/svg%3E);
 }
 
-.metadata-property-icon .svg-icon.lucide-file-question {
+.metadata-property-icon .svg-icon.lucide-file-question,
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-file-question {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-file-unknown%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M14%203v4a1%201%200%200%200%201%201h4%22%20/%3E%3Cpath%20d=%22M17%2021h-10a2%202%200%200%201%20-2%20-2v-14a2%202%200%200%201%202%20-2h7l5%205v11a2%202%200%200%201%20-2%202%22%20/%3E%3Cpath%20d=%22M12%2017v.01%22%20/%3E%3Cpath%20d=%22M12%2014a1.5%201.5%200%201%200%20-1.14%20-2.474%22%20/%3E%3C/svg%3E);
 }
 
 /* SUBSECTION: Native Properties by Key Icons */
-.metadata-property-icon .svg-icon.lucide-tags {
+.metadata-property-icon .svg-icon.lucide-tags,
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-tags {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-tags%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M3%208v4.172a2%202%200%200%200%20.586%201.414l5.71%205.71a2.41%202.41%200%200%200%203.408%200l3.592%20-3.592a2.41%202.41%200%200%200%200%20-3.408l-5.71%20-5.71a2%202%200%200%200%20-1.414%20-.586h-4.172a2%202%200%200%200%20-2%202%22%20/%3E%3Cpath%20d=%22M18%2019l1.592%20-1.592a4.82%204.82%200%200%200%200%20-6.816l-4.592%20-4.592%22%20/%3E%3Cpath%20d=%22M7%2010h-.01%22%20/%3E%3C/svg%3E);
 }
 
-.metadata-property-icon .svg-icon.lucide-forward {
+.metadata-property-icon .svg-icon.lucide-forward,
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-forward {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-arrow-forward-up%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M15%2014l4%20-4l-4%20-4%22%20/%3E%3Cpath%20d=%22M19%2010h-11a4%204%200%201%200%200%208h1%22%20/%3E%3C/svg%3E);
 }
 
@@ -1378,6 +1397,7 @@ body .dataview.result-group {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-chart-line%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M4%2019l16%200%22%20/%3E%3Cpath%20d=%22M4%2015l4%20-6l4%202l4%20-5l4%204%22%20/%3E%3C/svg%3E);
 }
 
+:is(.suggestion-container.mod-property-key .suggestion-flair, .menu-item:is([data-section=changeType], [data-section="action.changeType"]) > .menu-item-icon) .svg-icon.lucide-loader,
 .metadata-property[data-property-key=loader] .metadata-property-icon .svg-icon {
   --metadata-icon-mask: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-loader%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M12%206l0%20-3%22%20/%3E%3Cpath%20d=%22M16.25%207.75l2.15%20-2.15%22%20/%3E%3Cpath%20d=%22M18%2012l3%200%22%20/%3E%3Cpath%20d=%22M16.25%2016.25l2.15%202.15%22%20/%3E%3Cpath%20d=%22M12%2018l0%203%22%20/%3E%3Cpath%20d=%22M7.75%2016.25l-2.15%202.15%22%20/%3E%3Cpath%20d=%22M6%2012l-3%200%22%20/%3E%3Cpath%20d=%22M7.75%207.75l-2.15%20-2.15%22%20/%3E%3C/svg%3E);
 }

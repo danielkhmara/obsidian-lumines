@@ -5981,24 +5981,33 @@ input[type=checkbox]:checked:hover::after {
 
 /* SECTION: File Tree Indicator */
 .nav-file-tag {
-  color: var(--color-accent);
-  margin-left: -6%;
-  margin-right: var(--size-4-6);
+  --nav-tag-color-hover: var(--tag-color-hover);
+  --nav-tag-color-active: var(--tag-color-hover);
+  color: var(--tag-color);
+  background-color: var(--tag-background);
+  border-radius: var(--radius-s);
+  margin-inline-start: auto;
+  margin-inline-end: 14px;
+  padding: 1px var(--size-4-1);
+  flex: 0 0 max-content;
 }
 
 :is(.nav-file-title, .bookmark)::after {
-  position: relative;
+  align-self: center;
   content: "";
   width: 6px;
   height: 6px;
   opacity: 0.1;
   flex-shrink: 0;
   border-radius: 50%;
-  margin-right: 15px;
+  margin-inline-end: var(--size-2-3);
   margin-inline-start: auto;
-  transform: translateY(-50%);
   background-color: var(--color-base-70);
   transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+:is(.nav-file-title, .bookmark):has(> .nav-file-tag)::after {
+  margin-inline-start: 0;
 }
 
 :is(.nav-file-title, .bookmark):is(:hover, .is-active)::after {

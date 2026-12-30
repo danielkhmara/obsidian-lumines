@@ -38,6 +38,8 @@
    text-overflow: ellipsis;
 }
 
-.metadata-property:focus-within {
-   box-shadow: none;
+.metadata-property:focus-visible,
+.metadata-property:has(:focus-visible) {
+   outline: 2px solid var(--interactive-accent);
+   outline-offset: -2px;
 }

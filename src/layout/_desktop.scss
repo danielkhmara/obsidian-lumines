@@ -1,5 +1,5 @@
 /* SECTION: Desktop */
-@media (min-width: 200px) and (hover: hover) {
+:where(body:not(.is-mobile)) {
    /* SUBSECTION: Metadata Border */
    .metadata-property,
    .metadata-property:is(:hover, :focus, :active) {
@@ -15,7 +15,6 @@
 
    /* SUBSECTION: Hidden Elements */
    .menu .svg-icon.open-vault,
-   .search-result-container.mod-global-search .search-empty-state,
    .workspace-sidedock-vault-profile .svg-icon.lucide-chevrons-up-down {
       display: none;
    }
@@ -27,145 +26,148 @@
       border: var(--tab-outline-width) solid var(--tab-outline-color);
       background-color: var(--background-secondary);
    }
+}
 
-   /* SUBSECTION: Floating Layout */
-   body:not(.is-mobile) {
-      --lumines-layout-spacing: 24px;
-      --ribbon-background: var(--background-primary);
-      --status-bar-background: var(--background-secondary);
-      --tab-container-background: var(--ribbon-background);
+/* SUBSECTION: Floating Layout */
+body:not(.is-mobile) {
+   --lumines-layout-spacing: 24px;
+   --ribbon-background: var(--background-primary);
+   --status-bar-background: var(--background-secondary);
+   --tab-container-background: var(--ribbon-background);
 
-      --divider-vertical-height: calc(100% - var(--header-height));
+   --divider-vertical-height: calc(100% - var(--header-height));
 
-      --status-bar-radius: 0;
-      --status-bar-border-width: 0;
-      --status-bar-position: static;
-   }
+   --status-bar-radius: 0;
+   --status-bar-border-width: 0;
+   --status-bar-position: static;
+}
 
-   body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button {
-      margin-left: calc(var(--lumines-layout-spacing) / 2);
-   }
+body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button {
+   margin-left: calc(var(--lumines-layout-spacing) / 2);
+}
 
-   body:not(.is-mobile) .workspace-ribbon::before,
-   body:not(.is-mobile) .status-bar .status-bar-item.plugin-editor-status {
-      display: none;
-   }
+body:not(.is-mobile) .workspace-ribbon::before,
+body:not(.is-mobile) .status-bar .status-bar-item.plugin-editor-status {
+   display: none;
+}
 
-   body:not(.is-mobile) .workspace-ribbon {
-      height: fit-content;
-      margin-inline: calc(var(--lumines-layout-spacing) / 2);
-      padding: 8px 4px;
-      border-radius: var(--radius-m);
-      border: var(--tab-outline-width) solid var(--tab-outline-color);
-      gap: 0;
-   }
+body:not(.is-mobile) .workspace-ribbon {
+   height: fit-content;
+   margin-inline: calc(var(--lumines-layout-spacing) / 2);
+   padding: 8px 4px;
+   border-radius: var(--radius-m);
+   border: var(--tab-outline-width) solid var(--tab-outline-color);
+   gap: 0;
+}
 
-   body:not(.is-mobile) .workspace-tab-header-container {
-      border-bottom: 0;
-   }
+body:not(.is-mobile) .workspace-tab-header-container {
+   border-bottom: 0;
+}
 
-   body:not(.is-mobile) .workspace-tab-container {
-      border-top: var(--tab-outline-width) solid var(--tab-outline-color);
-      border-bottom: var(--tab-outline-width) solid var(--tab-outline-color);
-   }
+body:not(.is-mobile) .workspace-tab-container {
+   border-top: var(--tab-outline-width) solid var(--tab-outline-color);
+   border-bottom: var(--tab-outline-width) solid var(--tab-outline-color);
+}
 
-   body:not(.is-mobile) .workspace-leaf-content,
-   body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
-      background-color: var(--background-primary);
-   }
+body:not(.is-mobile) .workspace-leaf-content,
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+   background-color: var(--background-primary);
+}
 
-   @each $side in left, right {
-      body:not(.is-mobile) .workspace.is-#{$side}-sidedock-open .mod-sidedock.mod-#{$side}-split {
-         > .workspace-tabs > .workspace-tab-container,
-         > .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
-         > .workspace-sidedock-vault-profile {
-            border-#{$side}: var(--tab-outline-width) solid var(--tab-outline-color);
-         }
-
-         > .workspace-tabs.mod-top > .workspace-tab-container {
-            border-top-#{$side}-radius: var(--radius-m);
-         }
-
-         // The vault profile takes the lower corner when present.
-         &.mod-secondary-split > :nth-last-child(1 of .workspace-tabs) > .workspace-tab-container,
-         > .workspace-sidedock-vault-profile {
-            border-bottom-#{$side}-radius: var(--radius-m);
-         }
-      }
-   }
-
-   body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile,
-   body:not(.is-mobile) .workspace-sidedock-vault-profile {
-      border-top: 0;
-      border-bottom: var(--tab-outline-width) solid var(--tab-outline-color);
-   }
-
-   body:not(.is-mobile) .status-bar {
-      padding-right: 4px;
-      justify-content: center;
-      text-transform: capitalize;
-      height: var(--lumines-layout-spacing);
-   }
-
-   body:not(.is-mobile) .horizontal-main-container {
-      padding-right: var(--lumines-layout-spacing);
-   }
-
-   body:not(.is-mobile) .horizontal-main-container,
-   body:not(.is-mobile) .workspace-split.mod-vertical,
-   body:not(.is-mobile) .workspace-split.mod-horizontal {
-      background-color: var(--background-secondary);
-   }
-
-   // Only the outer columns inherit the edge of the editor.
-   body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root {
-      &.mod-vertical > :is(.workspace-tabs, .workspace-split) ~ :is(.workspace-tabs, .workspace-split),
-      .workspace-split.mod-vertical > :is(.workspace-tabs, .workspace-split) ~ :is(.workspace-tabs, .workspace-split) {
-         --lumines-left-edge: 0px;
-         --lumines-left-corner: 0px;
+@each $side in left, right {
+   body:not(.is-mobile) .workspace.is-#{$side}-sidedock-open .mod-sidedock.mod-#{$side}-split {
+      > .workspace-tabs > .workspace-tab-container,
+      > .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+      > .workspace-sidedock-vault-profile {
+         border-#{$side}: var(--tab-outline-width) solid var(--tab-outline-color);
       }
 
-      .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
-      .workspace-tabs > .workspace-tab-container {
-         border-left: var(--lumines-left-edge, var(--tab-outline-width)) solid var(--tab-outline-color);
+      > .workspace-tabs.mod-top > .workspace-tab-container {
+         border-top-#{$side}-radius: var(--radius-m);
       }
 
-      .mod-top-left-space > .workspace-tab-container {
-         border-top-left-radius: var(--radius-m);
+      // The vault profile takes the lower corner when present.
+      &.mod-secondary-split > :nth-last-child(1 of .workspace-tabs) > .workspace-tab-container {
+         border-bottom-#{$side}-radius: var(--radius-m);
       }
 
-      .workspace-tabs > .workspace-tab-container {
-         border-bottom-left-radius: var(--lumines-left-corner, var(--radius-m));
+      > .workspace-sidedock-vault-profile {
+         border-bottom-#{$side}-radius: var(--radius-m);
       }
    }
+}
 
-   body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root {
-      &.mod-vertical > :nth-last-child(n + 2 of .workspace-tabs, .workspace-split),
-      .workspace-split.mod-vertical > :nth-last-child(n + 2 of .workspace-tabs, .workspace-split) {
-         --lumines-right-edge: 0px;
-         --lumines-right-corner: 0px;
-      }
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile,
+body:not(.is-mobile) .workspace-sidedock-vault-profile {
+   border-top: 0;
+   border-bottom: var(--tab-outline-width) solid var(--tab-outline-color);
+}
 
-      .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
-      .workspace-tabs > .workspace-tab-container {
-         border-right: var(--lumines-right-edge, var(--tab-outline-width)) solid var(--tab-outline-color);
-      }
+body:not(.is-mobile) .status-bar {
+   padding-right: 4px;
+   justify-content: center;
+   text-transform: capitalize;
+   height: var(--lumines-layout-spacing);
+}
 
-      .mod-top-right-space > .workspace-tab-container {
-         border-top-right-radius: var(--radius-m);
-      }
+body:not(.is-mobile) .horizontal-main-container {
+   padding-right: var(--lumines-layout-spacing);
+}
 
-      .workspace-tabs > .workspace-tab-container {
-         border-bottom-right-radius: var(--lumines-right-corner, var(--radius-m));
-      }
+body:not(.is-mobile) .horizontal-main-container,
+body:not(.is-mobile) .workspace-split.mod-vertical,
+body:not(.is-mobile) .workspace-split.mod-horizontal {
+   background-color: var(--background-secondary);
+}
+
+// Only the outer columns inherit the edge of the editor.
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-split.mod-root {
+   &.mod-vertical > :is(.workspace-tabs, .workspace-split) ~ :is(.workspace-tabs, .workspace-split),
+   .workspace-split.mod-vertical > :is(.workspace-tabs, .workspace-split) ~ :is(.workspace-tabs, .workspace-split) {
+      --lumines-left-edge: 0px;
+      --lumines-left-corner: 0px;
    }
 
-   // A row followed by another row cannot contain a bottom corner.
-   body:not(.is-mobile) .workspace-split.mod-root {
-      &.mod-horizontal > :nth-last-child(n + 2 of .workspace-tabs, .workspace-split),
-      .workspace-split.mod-horizontal > :nth-last-child(n + 2 of .workspace-tabs, .workspace-split) {
-         --lumines-left-corner: 0px;
-         --lumines-right-corner: 0px;
-      }
+   .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+   .workspace-tabs > .workspace-tab-container {
+      border-left: var(--lumines-left-edge, var(--tab-outline-width)) solid var(--tab-outline-color);
+   }
+
+   .mod-top-left-space > .workspace-tab-container {
+      border-top-left-radius: var(--radius-m);
+   }
+
+   .workspace-tabs > .workspace-tab-container {
+      border-bottom-left-radius: var(--lumines-left-corner, var(--radius-m));
+   }
+}
+
+body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .workspace-split.mod-root {
+   &.mod-vertical > :nth-last-child(n + 2 of .workspace-tabs, .workspace-split),
+   .workspace-split.mod-vertical > :nth-last-child(n + 2 of .workspace-tabs, .workspace-split) {
+      --lumines-right-edge: 0px;
+      --lumines-right-corner: 0px;
+   }
+
+   .workspace-tabs:not(.mod-top) > .workspace-tab-header-container,
+   .workspace-tabs > .workspace-tab-container {
+      border-right: var(--lumines-right-edge, var(--tab-outline-width)) solid var(--tab-outline-color);
+   }
+
+   .mod-top-right-space > .workspace-tab-container {
+      border-top-right-radius: var(--radius-m);
+   }
+
+   .workspace-tabs > .workspace-tab-container {
+      border-bottom-right-radius: var(--lumines-right-corner, var(--radius-m));
+   }
+}
+
+// A row followed by another row cannot contain a bottom corner.
+body:not(.is-mobile) .workspace-split.mod-root {
+   &.mod-horizontal > :nth-last-child(n + 2 of .workspace-tabs, .workspace-split),
+   .workspace-split.mod-horizontal > :nth-last-child(n + 2 of .workspace-tabs, .workspace-split) {
+      --lumines-left-corner: 0px;
+      --lumines-right-corner: 0px;
    }
 }

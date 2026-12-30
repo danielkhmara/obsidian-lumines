@@ -165,6 +165,15 @@ npm run dev</code></pre>
   Before a release, run <code>npm run release:info</code> to build the theme and preview the tag and release title from <code>manifest.json</code>. Attach <code>manifest.json</code> and <code>theme.css</code> to the release. The command does not publish anything.
 </p>
 
+<h2>Compatibility</h2>
+
+<p>
+  The theme keeps Obsidian 1.0.0 as its installation minimum. Properties require 1.4.5 or later.
+  On older rendering engines, some toolbar visibility controls and Dataview adjustments require
+  <code>:has()</code>, and split pane corners use <code>:nth-last-child(... of ...)</code>.
+  These details may differ even between installations of the same app version.
+</p>
+
 <h2>How to Install</h2>
 
 <ol>

@@ -1,5 +1,5 @@
 /* SECTION: Mobile */
-@media (max-width: 768px) and (hover: none) {
+:where(body.is-mobile) {
    /* SUBSECTION: Sidebar Title */
    .workspace-drawer-header-name-text,
    .workspace-drawer.mod-secondary .workspace-drawer-header-name-text {
@@ -33,9 +33,14 @@
       background: transparent;
    }
 
-   /* SUBSECTION: Sidebar Icons & Search Plugin */
-   .workspace-drawer-active-tab-chevron,
-   .search-empty-state {
+   .tree-item-self.is-clickable.nav-file-title.tappable:focus-visible,
+   .tree-item-self.is-clickable.mod-collapsible.nav-folder-title:focus-visible {
+      outline: 2px solid var(--interactive-accent);
+      outline-offset: -2px;
+   }
+
+   /* SUBSECTION: Sidebar Icons */
+   .workspace-drawer-active-tab-chevron {
       display: none;
    }
 }

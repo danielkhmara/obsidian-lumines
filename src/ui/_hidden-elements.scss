@@ -1,6 +1,9 @@
 /* SECTION: Hidden Elements */
 .workspace-drawer-header-name-chevron,
-.metadata-add-button .text-button-icon,
+.metadata-add-button .text-button-icon {
+   display: none;
+}
+
 .metadata-property-value[data-property-type="date"] > .clickable-icon:has(> svg.lucide-link) {
    display: none;
 }

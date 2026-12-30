@@ -4523,12 +4523,12 @@ body .dataview.result-group {
 
 /* SECTION: Callouts */
 .callout-content p,
-.markdown-rendered ul,
-.markdown-rendered ol {
+.callout-content ul,
+.callout-content ol {
   margin-bottom: 0;
 }
 
-.lucide-chevron-down {
+.callout-fold .lucide-chevron-down {
   color: var(--callout-title-color);
 }
 
@@ -4538,7 +4538,7 @@ body .dataview.result-group {
 }
 
 .callout-title {
-  column-gap: var(--lumines-callout-gap);
+  gap: var(--size-4-2) var(--lumines-callout-gap);
 }
 
 .callout-title > .callout-icon {

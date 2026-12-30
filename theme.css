@@ -6305,6 +6305,35 @@ body:not(.is-mobile) .workspace-split.mod-root .workspace-split.mod-horizontal >
   background-color: var(--setting-items-background);
 }
 
+.style-settings-container .style-settings-heading[data-level] .setting-item-name .style-settings-collapse-indicator,
+.style-settings-heading[data-level] .setting-item-name .style-settings-collapse-indicator {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+  margin: 0;
+  margin-inline-end: var(--size-4-2, 8px);
+  top: 0;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--lumines-settings-chevron) center / contain no-repeat;
+  mask: var(--lumines-settings-chevron) center / contain no-repeat;
+}
+
+.style-settings-container .style-settings-heading[data-level] .setting-item-name .style-settings-collapse-indicator > svg,
+.style-settings-heading[data-level] .setting-item-name .style-settings-collapse-indicator > svg {
+  display: none;
+}
+
+.style-settings-heading[data-level] {
+  --lumines-settings-chevron: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-chevron-down%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M6%209l6%206l6%20-6%22%20/%3E%3C/svg%3E);
+}
+
+.style-settings-heading[data-level].is-collapsed {
+  --lumines-settings-chevron: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20class=%22icon%20icon-tabler%20icons-tabler-outline%20icon-tabler-chevron-right%22%3E%3Cpath%20stroke=%22none%22%20d=%22M0%200h24v24H0z%22%20fill=%22none%22%20/%3E%3Cpath%20d=%22M9%206l6%206l-6%206%22%20/%3E%3C/svg%3E);
+}
+
 /* SUBSECTION: Font Family Presets */
 .obsidian-font-jetbrains-mono {
   --font-default: "JetBrains Mono", monospace;

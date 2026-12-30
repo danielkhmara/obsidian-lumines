@@ -58,6 +58,37 @@ try {
   await page.locator('.nav-file-title').focus();
   assert.equal(await style('.nav-file-title', 'outlineStyle'), 'solid');
   assert.ok(await page.locator('.search-empty-state').isVisible());
+  // Match Obsidian's title row gap and keep the icon aligned with the content.
+  await page.setContent('<div class="callout" style="--size-4-2:8px;font-size:20px"><div class="callout-title"></div></div>');
+  await page.addStyleTag({ content: '.callout-title { display: flex; gap: var(--size-4-2); }' });
+  await page.addStyleTag({ path: 'theme.css' });
+  assert.equal(await style('.callout-title', 'rowGap'), '8px');
+  assert.equal(await style('.callout-title', 'columnGap'), '14px');
+
+  // Style Settings offsets nested indicators outside the label by default.
+  await page.setContent(`
+    <div class="style-settings-heading" data-level="0"></div>
+    <div class="style-settings-container">
+      <div class="style-settings-heading is-collapsed" data-level="2">
+        <div class="setting-item-name" style="overflow:hidden">
+          <span class="style-settings-collapse-indicator"><svg></svg></span>Section
+        </div>
+      </div>
+    </div>`);
+  await page.addStyleTag({ path: 'theme.css' });
+  await page.addStyleTag({ content: `
+    .style-settings-heading[data-level="0"] + .style-settings-container
+    .style-settings-collapse-indicator { margin-left: -17px; }
+    .style-settings-collapse-indicator > svg { width: 9px; height: 9px; }
+  ` });
+  const arrow = '.style-settings-collapse-indicator';
+  assert.equal(await style(arrow + ' > svg', 'display'), 'none');
+  const box = await page.locator(arrow).boundingBox();
+  assert.ok(box.x >= (await page.locator('.setting-item-name').boundingBox()).x);
+  assert.equal(box.width, 14);
+  assert.match(await style(arrow, 'maskImage'), /icon-tabler-chevron-right/);
+  await page.locator('.is-collapsed').evaluate(el => el.classList.remove('is-collapsed'));
+  assert.match(await style(arrow, 'maskImage'), /icon-tabler-chevron-down/);
   console.log('Browser regression checks passed on ' + channel);
 } finally {
   await browser.close();

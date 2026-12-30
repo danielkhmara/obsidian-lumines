@@ -5,3 +5,33 @@
    border-radius: var(--setting-items-radius);
    background-color: var(--setting-items-background);
 }
+
+// Keep nested indicators inside the name even when its overflow is clipped.
+.style-settings-container .style-settings-heading[data-level] .setting-item-name .style-settings-collapse-indicator,
+.style-settings-heading[data-level] .setting-item-name .style-settings-collapse-indicator {
+   display: inline-flex;
+   width: 14px;
+   height: 14px;
+   vertical-align: middle;
+   margin: 0;
+   margin-inline-end: var(--size-4-2, 8px);
+   top: 0;
+   color: var(--text-muted);
+   flex-shrink: 0;
+
+   background-color: currentColor;
+   -webkit-mask: var(--lumines-settings-chevron) center / contain no-repeat;
+   mask: var(--lumines-settings-chevron) center / contain no-repeat;
+
+   > svg {
+      display: none;
+   }
+}
+
+.style-settings-heading[data-level] {
+   --lumines-settings-chevron: #{asset("ui/chevron-down.svg")};
+
+   &.is-collapsed {
+      --lumines-settings-chevron: #{asset("ui/chevron-right.svg")};
+   }
+}

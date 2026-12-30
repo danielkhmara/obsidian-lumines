@@ -5,10 +5,17 @@ video {
    border-radius: var(--radius-m);
 }
 
+.image-embed,
+.video-embed {
+   flex-direction: column;
+   max-width: 100%;
+}
+
 .image-embed::after,
 .video-embed::after {
    display: block;
    content: attr(src);
-   color: var(--text-muted);
+   color: var(--text-faint);
+   overflow-wrap: anywhere;
    font-size: var(--font-smaller);
 }

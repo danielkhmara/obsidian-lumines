@@ -100,8 +100,8 @@ body {
    --search-result-background: var(--background-secondary);
 
    /* SUBSECTION: Popover */
-   --popover-width: 500px;
-   --popover-height: 300px;
+   --popover-width: min(90vw, clamp(24rem, 36vw, 42rem));
+   --popover-height: min(75vh, clamp(16rem, 32vh, 30rem));
 
    /* SUBSECTION: Settings Layout */
    --setting-items-radius: var(--radius-l);

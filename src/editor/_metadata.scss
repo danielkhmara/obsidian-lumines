@@ -16,8 +16,15 @@
    --background-modifier-form-field-hover: transparent;
 }
 
-.multi-select-input {
+.metadata-property-value .multi-select-input {
    min-width: 1px;
+}
+
+.is-mobile .metadata-property-value .multi-select-input {
+   flex: 1 1 44px;
+   min-width: min(44px, 100%);
+   max-width: 100%;
+   min-height: 1.5em;
 }
 
 .metadata-property-key,

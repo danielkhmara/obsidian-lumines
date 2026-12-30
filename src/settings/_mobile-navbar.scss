@@ -1,0 +1,11 @@
+/* SUBSECTION: Mobile Navbar Button Order */
+// Keep the original numbered settings IDs for existing vaults.
+$buttons: (1: back, 2: forward, 3: quick-switcher, 4: new-tab, 5: tabs, 6: menu);
+
+@each $id, $button in $buttons {
+   @for $position from 1 through 6 {
+      .order-navbar-button-nth-child-#{$id}-#{$position} .mobile-navbar-action.mobile-navbar-action-#{$button} {
+         order: $position;
+      }
+   }
+}

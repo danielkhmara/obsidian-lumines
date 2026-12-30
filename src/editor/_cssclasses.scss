@@ -1,3 +1,6 @@
+@use "sass:list";
+@use "../base/palette";
+
 /* SECTION: cssclasses */
 /* SUBSECTION: Header Alignment Classes */
 .h1-center :is(h1, .HyperMD-header.HyperMD-header-1),
@@ -19,7 +22,7 @@
 }
 
 /* SUBSECTION: Header Color Classes */
-$colors: "red", "orange", "yellow", "lime", "green", "cyan", "sky", "blue", "indigo", "violet", "pink", "gray", "white";
+$colors: list.append(palette.$colors, "white");
 
 @each $color in $colors {
    .h1-#{$color} :is(h1, .HyperMD-header.HyperMD-header-1),

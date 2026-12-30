@@ -1,0 +1,60 @@
+/* SUBSECTION: Hide Interface Buttons */
+.hide-button-new-note .clickable-icon.nav-action-button:has(.svg-icon.lucide-edit) {
+   display: none;
+}
+
+.hide-button-new-folder .clickable-icon.nav-action-button:has(.svg-icon.lucide-folder-plus) {
+   display: none;
+}
+
+.hide-button-sort-order .clickable-icon.nav-action-button:has(.svg-icon.lucide-sort-asc) {
+   display: none;
+}
+
+.hide-button-auto-reveal .clickable-icon.nav-action-button:has(.svg-icon.lucide-gallery-vertical) {
+   display: none;
+}
+
+.hide-button-collapse-all .clickable-icon.nav-action-button:has(.svg-icon:is(.lucide-chevrons-up-down, .lucide-chevrons-down-up)) {
+   display: none;
+}
+
+.hide-button-reading-mode .view-header .view-action.mod-view-mode {
+   display: none;
+}
+
+.hide-button-search-settings .search-row > .clickable-icon.nav-action-button {
+   display: none;
+}
+
+.hide-button-help .workspace-drawer-vault-actions .clickable-icon:has(.svg-icon.help) {
+   display: none;
+}
+
+.hide-button-mobile-navbar-action-back .mobile-navbar-action.mobile-navbar-action-back {
+   display: none;
+}
+
+.hide-button-mobile-navbar-action-forward .mobile-navbar-action.mobile-navbar-action-forward {
+   display: none;
+}
+
+.hide-button-mobile-navbar-action-quick-switcher .mobile-navbar-action.mobile-navbar-action-quick-switcher {
+   display: none;
+}
+
+.hide-button-mobile-navbar-action-new-tab .mobile-navbar-action.mobile-navbar-action-new-tab {
+   display: none;
+}
+
+.hide-button-mobile-navbar-action-tabs .mobile-navbar-action.mobile-navbar-action-tabs {
+   display: none;
+}
+
+.hide-button-mobile-navbar-action-menu .mobile-navbar-action.mobile-navbar-action-menu {
+   display: none;
+}
+
+.hide-icon-mobile-chevrons .mobile-navbar-action-menu .navbar-action-flair {
+   display: none;
+}

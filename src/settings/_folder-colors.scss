@@ -1,0 +1,17 @@
+@use "../base/palette";
+
+/* SUBSECTION: Navigation Folder Colors */
+.nav-folder .nav-folder-title,
+.folder-titles-accent .nav-folder .nav-folder-title {
+   color: var(--color-accent);
+}
+
+@each $color in palette.$colors {
+   .folder-titles-#{$color} .nav-folder .nav-folder-title {
+      color: hsl(var(--primary-#{$color}));
+   }
+}
+
+.folder-titles-none .nav-folder .nav-folder-title {
+   color: var(--nav-item-color-active);
+}

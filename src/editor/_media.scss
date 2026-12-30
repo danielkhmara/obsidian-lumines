@@ -23,3 +23,7 @@ video {
 .image-embed[src]::after {
    margin-block-start: var(--size-4-1);
 }
+
+.hide-media-captions :is(.image-embed, .video-embed)::after {
+   display: none;
+}

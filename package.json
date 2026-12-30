@@ -4,9 +4,19 @@
   "scripts": {
     "build": "node build.mjs",
     "dev": "node build.mjs --watch",
-    "release:info": "node build.mjs --release-info"
+    "release:info": "node build.mjs --release-info",
+    "lint": "stylelint \"src/**/*.scss\"",
+    "validate": "node scripts/validate.mjs",
+    "build:check": "node build.mjs --check",
+    "check": "npm run lint && npm run build:check && npm run validate",
+    "test:browser": "node scripts/browser.mjs"
   },
   "devDependencies": {
-    "sass": "^2.3.0"
+    "@xmldom/xmldom": "^0.9.12",
+    "playwright-core": "^1.66.1",
+    "postcss-scss": "^4.0.9",
+    "sass": "^2.3.0",
+    "stylelint": "^16.26.1",
+    "yaml": "^2.9.1"
   }
 }

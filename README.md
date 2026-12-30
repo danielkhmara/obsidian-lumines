@@ -147,18 +147,26 @@
 </p>
 
 <p>
-  Style Settings provides 24 controls. The search toggle hides the More options button in the search bar. Mobile toolbar positions range from 1 to 6. Assign a different position to each button for a predictable order. Setting titles and descriptions are available in English and Russian. Dropdown labels use the original names.
+  Style Settings provides 25 controls. Enable <strong>Hide media captions</strong> to hide source paths below images and videos. The search toggle hides the More options button in the search bar. Mobile toolbar positions range from 1 to 6. Buttons with the same position keep their original relative order. Setting titles and descriptions are available in English and Russian. Dropdown labels use the original names.
 </p>
 
 <h2>Development</h2>
 
-<p>With Node.js and npm installed, run these commands from the repository root.</p>
+<p>With Node.js 24 and npm installed, run these commands from the repository root.</p>
 
 <pre><code>npm ci
 npm run dev</code></pre>
 
 <p>
-  Edit the SCSS modules under <code>src/</code>. The watcher rebuilds <code>theme.css</code> when you save a module or <code>manifest.json</code>. Stop it with Ctrl+C. For a single build, run <code>npm run build</code>. Commit the generated <code>theme.css</code> alongside your SCSS changes.
+  Edit the SCSS modules under <code>src/</code>. The watcher rebuilds <code>theme.css</code> when you save a module, an SVG or WOFF2 file under <code>src/assets/</code>, or <code>manifest.json</code>. Stop it with Ctrl+C. For a single build, run <code>npm run build</code>. Commit the generated <code>theme.css</code> alongside your SCSS changes.
+</p>
+
+<p>
+  Run <code>npm run check</code> to lint SCSS, compare a fresh build with <code>theme.css</code> and validate settings, icons and documentation. Run <code>npm run test:browser</code> to test sample markup in headless Edge on Windows or Chrome elsewhere. Set <code>BROWSER_CHANNEL</code> to override the browser channel.
+</p>
+
+<p>
+  Edit the original SVG and WOFF2 files in <code>src/assets/</code>. The build embeds them in the standalone stylesheet. In <code>src/editor/_property-keys.scss</code>, the first key in each group names the SVG file. Additional keys are aliases. Custom tasks are defined in <code>src/editor/_checkboxes.scss</code>.
 </p>
 
 <p>

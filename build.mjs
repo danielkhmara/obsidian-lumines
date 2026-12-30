@@ -23,7 +23,15 @@ function build() {
     .replace(/\n+(?=\/\* SECTION: )/g, '\n\n')
     .replace(/([;}])\n(?= *\/\* SUBSECTION: )/g, '$1\n\n')
     .replace(/^( *})\n(?= *[^}\s])/gm, '$1\n\n');
-  writeFileSync('theme.css', formatted + '\n');
+  const output = formatted + '\n';
+  if (process.argv.includes('--check')) {
+    if (readFileSync('theme.css', 'utf8').replace(/\r\n/g, '\n') !== output) {
+      throw new Error('theme.css is stale. Run npm run build.');
+    }
+    console.log('theme.css is up to date');
+    return;
+  }
+  writeFileSync('theme.css', output);
   console.log(`Built theme.css • Lumines ${version} • Obsidian >= ${minAppVersion}`);
   if (process.argv.includes('--release-info')) {
     console.log(`Tag: ${version}\nRelease: ${version}`);

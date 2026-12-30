@@ -1,0 +1,12 @@
+{
+  "customSyntax": "postcss-scss",
+  "rules": {
+    "block-no-empty": true,
+    "color-no-invalid-hex": true,
+    "declaration-block-no-duplicate-properties": true,
+    "property-no-unknown": true,
+    "selector-pseudo-element-no-unknown": true,
+    "unit-no-unknown": true,
+    "string-no-newline": true
+  }
+}

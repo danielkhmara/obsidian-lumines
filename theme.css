@@ -372,6 +372,10 @@ video {
   font-size: var(--font-smaller);
 }
 
+.image-embed[src]::after {
+  margin-block-start: var(--size-4-1);
+}
+
 /* SECTION: Title */
 .view-header-title {
   margin: 0 auto;

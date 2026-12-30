@@ -19,3 +19,7 @@ video {
    overflow-wrap: anywhere;
    font-size: var(--font-smaller);
 }
+
+.image-embed[src]::after {
+   margin-block-start: var(--size-4-1);
+}
